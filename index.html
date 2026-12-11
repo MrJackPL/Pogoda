@@ -175,6 +175,7 @@
   #appLoading .loading-title{font-size:22px;font-weight:800;margin:14px 0 8px}
   #appLoading .loading-text{color:#b9c6ee;line-height:1.5;font-size:15px}
   #appLoading .loading-close{margin-top:16px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#eef2ff;border-radius:999px;padding:10px 18px;font-size:14px;cursor:pointer}
+  #appLoading.hidden{display:none}
   .ios-hint{position:relative;background:linear-gradient(145deg,#14244a,#1a237e);border:1px solid rgba(129,212,250,.45);border-radius:18px;padding:14px 44px 14px 16px;margin:8px 0;line-height:1.5;font-size:14.5px}
   .ios-hint b{color:#b3e5fc}
   .ios-hint .hint-close{position:absolute;top:8px;right:10px;border:0;background:rgba(255,255,255,.14);color:#fff;width:30px;height:30px;border-radius:50%;font-size:15px;cursor:pointer;line-height:1}
@@ -208,8 +209,17 @@
 (function(){
   var en=false; try{ en=String(navigator.language||"").toLowerCase().indexOf("en")===0; }catch(e){}
   if(en){ var t=document.getElementById("loadingTitle"), x=document.getElementById("loadingText"), b=document.getElementById("btnLoadingClose"); if(t)t.textContent="Loading Pogoda…"; if(x)x.textContent="Preparing the app. If it takes longer than usual, refresh the page or open the link directly in Safari or Chrome."; if(b)b.textContent="Close"; }
+  window.__pogodaHideLoading=function(){
+    window.__pogodaReady=true;
+    try{ if(window.__pogodaLoadingTimer) clearTimeout(window.__pogodaLoadingTimer); }catch(e){}
+    var o=document.getElementById("appLoading");
+    if(o){ o.classList.add("hidden"); o.style.display="none"; if(o.parentNode) o.parentNode.removeChild(o); }
+  };
   window.__pogodaLoadingTimer=setTimeout(function(){ if(!window.__pogodaReady){ var b=document.getElementById("btnLoadingClose"); if(b)b.classList.remove("hidden"); } },8000);
-  document.addEventListener("click",function(e){ if(e.target&&e.target.id==="btnLoadingClose"){ var o=document.getElementById("appLoading"); if(o)o.classList.add("hidden"); } });
+  document.addEventListener("click",function(e){ if(e.target&&e.target.id==="btnLoadingClose"){ window.__pogodaHideLoading(); } });
+  document.addEventListener("DOMContentLoaded",function(){
+    setTimeout(function(){ if(window.__pogodaBooted && !window.__pogodaReady) window.__pogodaHideLoading(); },600);
+  });
 })();
 </script>
 <div id="bgGradient"></div>
@@ -315,6 +325,7 @@
 
 <script>
 "use strict";
+window.__pogodaBooted = true;
 /* Bezpieczna pamięć strony: zablokowane localStorage (iOS, tryb prywatny,
    przeglądarka wbudowana) nie zatrzymuje aplikacji — dane trzymane są wtedy
    w pamięci bieżącej strony. */
@@ -2501,25 +2512,29 @@ function registerServiceWorker(){
   }catch(e){}
 }
 function markAppReady(){
+  if(typeof window.__pogodaHideLoading === "function"){ window.__pogodaHideLoading(); return; }
   window.__pogodaReady = true;
   try{ if(window.__pogodaLoadingTimer) clearTimeout(window.__pogodaLoadingTimer); }catch(e){}
   var overlay = $("appLoading");
-  if(overlay) overlay.classList.add("hidden");
+  if(overlay){ overlay.classList.add("hidden"); overlay.style.display = "none"; if(overlay.parentNode) overlay.parentNode.removeChild(overlay); }
 }
 var btnLangPl = $("btnLangPl"), btnLangEn = $("btnLangEn");
 if(btnLangPl) btnLangPl.addEventListener("click", function(){ setLang("pl"); });
 if(btnLangEn) btnLangEn.addEventListener("click", function(){ setLang("en"); });
-setLang(currentLang);
-renderHolidayAccent();
-initTileDrag();
-initIosHint();
-initDownloadPanel();
-registerServiceWorker();
-setInterval(refreshSunArc, 60000);
-setInterval(refreshAstroTiles, 60000);
-updateGpsUi();
-checkGpsPermissionState();
-markAppReady();
+try{
+  setLang(currentLang);
+  renderHolidayAccent();
+  initTileDrag();
+  initIosHint();
+  initDownloadPanel();
+  registerServiceWorker();
+  setInterval(refreshSunArc, 60000);
+  setInterval(refreshAstroTiles, 60000);
+  updateGpsUi();
+  checkGpsPermissionState();
+} finally {
+  markAppReady();
+}
 if(currentLoc){
   loadWeather(currentLoc.lat,currentLoc.lon,currentLoc.name);
 } else {
