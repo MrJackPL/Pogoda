@@ -207,8 +207,10 @@
 </div>
 <script>
 (function(){
-  var en=false; try{ en=String(navigator.language||"").toLowerCase().indexOf("en")===0; }catch(e){}
-  if(en){ var t=document.getElementById("loadingTitle"), x=document.getElementById("loadingText"), b=document.getElementById("btnLoadingClose"); if(t)t.textContent="Loading Pogoda…"; if(x)x.textContent="Preparing the app. If it takes longer than usual, refresh the page or open the link directly in Safari or Chrome."; if(b)b.textContent="Close"; }
+  var navLang=""; try{ navLang=String(navigator.language||"").toLowerCase(); }catch(e){}
+  var lt=document.getElementById("loadingTitle"), lx=document.getElementById("loadingText"), lb=document.getElementById("btnLoadingClose");
+  if(navLang.indexOf("uk")===0){ if(lt)lt.textContent="Завантаження Pogoda…"; if(lx)lx.textContent="Готую застосунок. Якщо це триває довше, ніж зазвичай, оновіть сторінку або відкрийте посилання безпосередньо в Safari чи Chrome."; if(lb)lb.textContent="Закрити"; }
+  else if(navLang.indexOf("en")===0){ if(lt)lt.textContent="Loading Pogoda…"; if(lx)lx.textContent="Preparing the app. If it takes longer than usual, refresh the page or open the link directly in Safari or Chrome."; if(lb)lb.textContent="Close"; }
   window.__pogodaHideLoading=function(){
     window.__pogodaReady=true;
     try{ if(window.__pogodaLoadingTimer) clearTimeout(window.__pogodaLoadingTimer); }catch(e){}
@@ -233,9 +235,10 @@
 <h1 data-i18n="appTitle">🌦️ Pogoda</h1>
 <div class="sub" data-i18n="appSubtitle">Dokładna pogoda dla miejsca, w którym jesteś</div>
 </div>
-<div class="lang-switch" role="group" aria-label="Język / Language">
+<div class="lang-switch" role="group" aria-label="Język / Language / Мова">
 <button type="button" class="lang-btn" id="btnLangPl">PL</button>
 <button type="button" class="lang-btn" id="btnLangEn">EN</button>
+<button type="button" class="lang-btn" id="btnLangUa">UA</button>
 </div>
 </div>
 <div id="holidayBadge" class="holiday-banner hidden">
@@ -303,22 +306,22 @@
 <section class="download-card" id="downloadSection">
   <h2 data-i18n="downloadTitle">📱 Aplikacja na Androida</h2>
   <p data-i18n="downloadText">Na iPhonie używaj tej strony jako aplikacji webowej. Na Androida możesz pobrać aplikację Pogoda jako plik APK.</p>
-  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/1476243100675013/vo1hirpxri0r8y6zc19z4wll/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
+  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/1719851856594985/w8wwmdxtknt739y98djh6t41/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
   <div class="download-panel hidden" id="downloadPanel">
     <b data-i18n="downloadPanelTitle">Pobierz aplikację w 2 krokach:</b>
     <div data-i18n="downloadPanelSteps">1. Kliknij „Kopiuj link”. 2. Otwórz nową kartę przeglądarki, wklej link w pasek adresu i zatwierdź — pobieranie wystartuje od razu.</div>
     <div class="copy-row">
-      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/1476243100675013/vo1hirpxri0r8y6zc19z4wll/Pogoda.apk" aria-label="Link do pobrania aplikacji">
+      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/1719851856594985/w8wwmdxtknt739y98djh6t41/Pogoda.apk" aria-label="Link do pobrania aplikacji">
       <button type="button" id="btnCopyDownload" data-i18n="copyDownloadBtn">📋 Kopiuj link</button>
     </div>
     <div class="copy-status" id="copyDownloadStatus"></div>
-    <a class="direct-link" href="https://muse.ai/files/707885629064323/1476243100675013/vo1hirpxri0r8y6zc19z4wll/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
+    <a class="direct-link" href="https://muse.ai/files/707885629064323/1719851856594985/w8wwmdxtknt739y98djh6t41/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
   </div>
 </section>
 
 <footer>
   <span data-i18n="copyright">© 2026 Jacek Świerczek. Wszystkie prawa zastrzeżone. Właściciel aplikacji: Jacek Świerczek.</span><br>
-  <span id="versionLine">Wersja aplikacji: 1.16.3</span><br>
+  <span id="versionLine">Wersja aplikacji: 1.17</span><br>
   <span data-i18n="dataAttribution">Dane pogodowe: Open-Meteo (open-meteo.com)</span>
   <div class="footer-links"><a href="https://muse.ai/s/pogoda-strona-aplikacji-txb7cbxu1xxxdoxh/1fJo9TMKGDDzi5jQoWyQtUxWfXlARa_Wc1ZRahQcq0c" target="_blank" rel="noopener" data-i18n="appPageLink">Strona aplikacji Pogoda</a></div>
 </footer>
@@ -373,11 +376,25 @@ var WMO_EN = {
   85:"Slight snow showers",86:"Heavy snow showers",
   95:"Thunderstorm",96:"Thunderstorm with slight hail",99:"Thunderstorm with heavy hail"
 };
+var WMO_UK = {
+  0:"Ясно",1:"Переважно ясно",2:"Мінлива хмарність",3:"Хмарно",
+  45:"Туман",48:"Туман із памороззю",
+  51:"Слабка мряка",53:"Помірна мряка",55:"Густа мряка",
+  56:"Слабка крижана мряка",57:"Густа крижана мряка",
+  61:"Слабкий дощ",63:"Помірний дощ",65:"Сильний дощ",
+  66:"Слабкий крижаний дощ",67:"Сильний крижаний дощ",
+  71:"Слабкий сніг",73:"Помірний сніг",75:"Сильний сніг",77:"Снігові зерна",
+  80:"Слабкий короткочасний дощ",81:"Помірний короткочасний дощ",82:"Сильний короткочасний дощ",
+  85:"Слабкий короткочасний сніг",86:"Сильний короткочасний сніг",
+  95:"Гроза",96:"Гроза з градом",99:"Гроза із сильним градом"
+};
 function wmo(c){
   var w = WMO[c];
   if(!w) return [(typeof t==="function" ? t("unknownWeather") : "Nieznana pogoda"),"🌡️"];
-  var en = (typeof currentLang!=="undefined" && currentLang==="en");
-  return [en ? (WMO_EN[c]||w[0]) : w[0], w[1]];
+  var lg = (typeof currentLang!=="undefined") ? currentLang : "pl";
+  if(lg==="en") return [WMO_EN[c]||w[0], w[1]];
+  if(lg==="uk") return [WMO_UK[c]||w[0], w[1]];
+  return [w[0], w[1]];
 }
 function $(id){ return document.getElementById(id); }
 function fmt(n,d){
@@ -637,11 +654,136 @@ var I18N = {
     tomorrow: "Tomorrow",
     unknownWeather: "Unknown weather",
     holidayDotLabel: "Holiday {i} of {n}"
+  },
+  uk: {
+    appTitle: "🌦️ Погода",
+    docTitle: "Погода",
+    appSubtitle: "Точна погода для місця, де ви перебуваєте",
+    close: "Закрити",
+    openAppPage: "Відкрити сторінку застосунку",
+    searchLabel: "Введіть населений пункт:",
+    searchPlaceholder: "напр. Варшава",
+    searchBtn: "Шукати",
+    searching: "Шукаю…",
+    searchNoResults: "Такого населеного пункту не знайдено.",
+    searchError: "Помилка пошуку — перевірте інтернет.",
+    myLocation: "📍 Моє місцезнаходження",
+    refreshBtn: "🔄 Оновити",
+    refreshDataBtn: "🔄 Оновити дані",
+    permBlockedTitle: "Дозвіл на місцезнаходження заблоковано.",
+    permBlockedBody: "Телефон більше не покаже вікно дозволу, але ви можете ввімкнути його одним натисканням — я відкрию відповідні налаштування застосунку. Увімкніть там <b>Місцезнаходження → Дозволити</b> і поверніться до застосунку — погода завантажиться сама.",
+    locOffTitle: "Місцезнаходження на телефоні вимкнено.",
+    locOffBody: "Увімкніть місцезнаходження (GPS) у налаштуваннях телефону й поверніться до застосунку — погода завантажиться сама.",
+    detailsTitle: "Деталі",
+    hourlyTitle: "Погодинний прогноз (24 год)",
+    dailyTitle: "Прогноз на 7 днів",
+    tilesHint: "Утримуйте плитку й перетягніть, щоб змінити порядок",
+    copyright: "© 2026 Jacek Świerczek. Усі права захищено. Власник застосунку: Jacek Świerczek.",
+    appVersion: "Версія застосунку:",
+    dataAttribution: "Дані про погоду: Open-Meteo (open-meteo.com)",
+    pullToRefresh: "↓ Потягніть, щоб оновити",
+    releaseToRefresh: "↻ Відпустіть, щоб оновити",
+    dataUpdated: "Дані оновлено: ",
+    updatedAt: "Оновлено: ",
+    location: "Місцезнаходження",
+    yourLocation: "Ваше місцезнаходження",
+    loadingWeather: "Завантажую дані про погоду…",
+    weatherLoadError: "Не вдалося завантажити дані про погоду. Перевірте з'єднання з інтернетом.",
+    retryBtn: "🔄 Спробувати ще раз",
+    gpsLocating: "Визначаю ваше місцезнаходження GPS…",
+    gpsUnsupported: "Ваш пристрій не підтримує GPS. Введіть населений пункт у пошуку вище.",
+    gpsFailedPrefix: "Не вдалося визначити місцезнаходження GPS. ",
+    gpsErrDenied: "У доступі до місцезнаходження відмовлено — натисніть кнопку місцезнаходження, щоб спробувати ще раз, або введіть населений пункт у пошуку вище.",
+    gpsErrUnavailable: "Місцезнаходження недоступне — перевірте, чи ввімкнено місцезнаходження (GPS) на телефоні, або введіть населений пункт вище.",
+    gpsErrTimeout: "Час очікування сигналу GPS вичерпано — спробуйте ще раз або введіть населений пункт вище.",
+    gpsErrGeneric: "Спробуйте ще раз або введіть населений пункт у пошуку вище.",
+    gpsPrompt: "Натисніть «Моє місцезнаходження», щоб завантажити погоду для місця, де ви перебуваєте, — або введіть населений пункт у пошуку.",
+    gpsHelpTitleDenied: "Місцезнаходження заблоковано.",
+    gpsHelpTitleUnavailable: "Не вдалося визначити місцезнаходження.",
+    gpsHelpIos: "На iPhone увімкніть місцезнаходження: у Safari торкніться «aA» → Налаштування сайту → Місцезнаходження → Дозволити. Якщо ви користуєтеся значком на початковому екрані, перевірте також Налаштування → Конфіденційність і безпека → Служби геолокації → Вебсайти Safari → Під час використання застосунку. Потім поверніться й натисніть «Спробувати ще раз».",
+    gpsHelpAndroid: "У Chrome торкніться значка замка біля адреси сторінки → Дозволи → Місцезнаходження → Дозволити. Перевірте також, чи ввімкнено місцезнаходження телефону. Потім натисніть «Спробувати ще раз».",
+    gpsHelpGeneric: "Дозвольте браузеру доступ до місцезнаходження для цієї сторінки й перевірте, чи ввімкнено місцезнаходження пристрою. Потім натисніть «Спробувати ще раз» або введіть населений пункт.",
+    gpsRetryBtn: "📍 Спробувати ще раз",
+    gpsSearchBtn: "🔎 Ввести населений пункт",
+    compassEnableBtn: "🧭 Увімкнути компас",
+    compassTapEnable: "Торкніться «Увімкнути компас» і дозвольте орієнтацію пристрою",
+    iosHintText: "<b>Додайте Pogoda на початковий екран:</b> торкніться «Поділитися» (квадрат зі стрілкою), потім «На початковий екран». Застосунок відкриється на весь екран, як звичайний застосунок.",
+    downloadTitle: "📱 Застосунок для Android",
+    downloadText: "На iPhone користуйтеся цією сторінкою як вебзастосунком. На Android можна завантажити застосунок Pogoda як файл APK.",
+    downloadAndroidBtn: "📱 Завантажити застосунок для Android",
+    downloadPanelTitle: "Завантажте застосунок у 2 кроки:",
+    downloadPanelSteps: "1. Натисніть «Копіювати посилання». 2. Відкрийте нову вкладку браузера, вставте посилання в адресний рядок і підтвердьте — завантаження почнеться одразу.",
+    copyDownloadBtn: "📋 Копіювати посилання",
+    copiedDownload: "✓ Скопійовано — вставте в новій вкладці",
+    copyDownloadFailed: "Не вдалося скопіювати автоматично — виділіть адресу в полі й скопіюйте її вручну.",
+    downloadDirectLink: "Відкрити посилання в новій вкладці",
+    appPageLink: "Сторінка застосунку Pogoda",
+    feelsLike: "🌡️ Відчувається як",
+    feelsLikeDet: "відчувається як",
+    humidity: "💧 Вологість",
+    dewPoint: "точка роси: ",
+    pressure: "🧭 Тиск",
+    pressureDet: "рівень моря",
+    pressureLow: "низький",
+    pressureHigh: "високий",
+    wind: "💨 Вітер",
+    gusts: "пориви ",
+    precip: "🌧️ Опади",
+    precipChance: "ймовірність сьогодні: ",
+    cloudCover: "☁️ Хмарність",
+    dayWord: "день",
+    nightWord: "ніч",
+    visibility: "👁️ Видимість",
+    noData: "немає даних",
+    visGood: "добра",
+    visModerate: "помірна",
+    visPoor: "слабка",
+    uvTitle: "☀️ УФ (макс. сьогодні)",
+    uvLow: "низький",
+    uvModerate: "помірний",
+    uvHigh: "високий",
+    uvVeryHigh: "дуже високий",
+    uvExtreme: "екстремальний",
+    compassTitle: "🧭 Компас",
+    compassStarting: "Запускаю компас…",
+    compassUnavailable: "Компас недоступний на цьому пристрої",
+    compassCalibrate: "Рухайте телефоном «вісімкою», щоб відкалібрувати компас",
+    windFrom: "Вітер: з {dir}",
+    airQuality: "🍃 Якість повітря",
+    aqiVeryGood: "дуже добра",
+    aqiGood: "добра",
+    aqiModerate: "помірна",
+    aqiPoor: "погана",
+    aqiVeryPoor: "дуже погана",
+    aqiExtreme: "надзвичайно погана",
+    locSourceTitle: "📍 Місцезнаходження та джерело даних",
+    sourceOpenMeteo: "джерело: Open-Meteo",
+    elevationTitle: "⛰️ Висота",
+    elevationDet: "над рівнем моря",
+    cloudBaseTitle: "☁️ Висота хмар",
+    cloudBaseClear: "безхмарно",
+    cloudBaseDet: "основа хмар",
+    sunDistTitle: "☀️ Сонце",
+    sunAbove: "над горизонтом",
+    sunBelow: "під горизонтом",
+    sunFromEarth: "від Землі",
+    moonTitle: "🌙 Місяць",
+    sunArcTitle: "🌅 Схід і захід сонця",
+    untilSunset: "до заходу ",
+    untilSunrise: "до сходу ",
+    dayLength: "день ",
+    noHourlyData: "Немає погодинних даних",
+    today: "Сьогодні",
+    tomorrow: "Завтра",
+    unknownWeather: "Невідома погода",
+    holidayDotLabel: "Свято {i} з {n}"
   }
 };
 function initialLang(saved, navLang){
-  if(saved==="pl" || saved==="en") return saved;
-  if(navLang && String(navLang).toLowerCase().indexOf("en")===0) return "en";
+  if(saved==="pl" || saved==="en" || saved==="uk") return saved;
+  var nav = navLang ? String(navLang).toLowerCase() : "";
+  if(nav.indexOf("uk")===0) return "uk";
+  if(nav.indexOf("en")===0) return "en";
   return "pl";
 }
 function detectLang(){
@@ -673,17 +815,18 @@ function applyStaticI18n(){
   for(i=0;i<nodes.length;i++){ el=nodes[i]; key=el.getAttribute("data-i18n-ph"); if(key) el.setAttribute("placeholder", t(key)); }
   try{ nodes = document.querySelectorAll("[data-i18n-aria]"); }catch(e){ nodes = []; }
   for(i=0;i<nodes.length;i++){ el=nodes[i]; key=el.getAttribute("data-i18n-aria"); if(key) el.setAttribute("aria-label", t(key)); }
-  var vl = $("versionLine"); if(vl) vl.textContent = t("appVersion")+" 1.16.3";
+  var vl = $("versionLine"); if(vl) vl.textContent = t("appVersion")+" 1.17";
   var rt = $("btnRefreshTop"); if(rt) rt.textContent = t("refreshBtn");
 }
 function updateLangButtons(){
-  var pl = $("btnLangPl"), en = $("btnLangEn");
+  var pl = $("btnLangPl"), en = $("btnLangEn"), ua = $("btnLangUa");
   if(pl){ if(currentLang==="pl") pl.classList.add("on"); else pl.classList.remove("on"); pl.setAttribute("aria-pressed", currentLang==="pl" ? "true" : "false"); }
   if(en){ if(currentLang==="en") en.classList.add("on"); else en.classList.remove("on"); en.setAttribute("aria-pressed", currentLang==="en" ? "true" : "false"); }
+  if(ua){ if(currentLang==="uk") ua.classList.add("on"); else ua.classList.remove("on"); ua.setAttribute("aria-pressed", currentLang==="uk" ? "true" : "false"); }
 }
 function displayLocName(name){
   if(!name) return t("location");
-  if(name==="Twoja lokalizacja" || name==="Your location") return t("yourLocation");
+  if(name==="Twoja lokalizacja" || name==="Your location" || name==="Ваше місцезнаходження") return t("yourLocation");
   return name;
 }
 function rerenderForLang(){
@@ -701,7 +844,7 @@ function rerenderForLang(){
     render(lastWeatherData.w, lastWeatherData.air, lastWeatherData.name, lastWeatherData.lat, lastWeatherData.lon, lastWeatherData.at);
 }
 function setLang(lang){
-  currentLang = (lang==="en") ? "en" : "pl";
+  currentLang = (lang==="en" || lang==="uk") ? lang : "pl";
   try{ safeStorage.setItem("pogoda-lang", currentLang); }catch(e){}
   try{ document.documentElement.lang = currentLang; }catch(e){}
   try{ document.title = t("docTitle"); }catch(e){}
@@ -733,9 +876,10 @@ function timeHM(iso){ if(!iso) return "—"; var p=iso.split("T"); return p.leng
 function dayName(iso){
   var d=new Date(iso+"T12:00:00"); var today=new Date(); today.setHours(12,0,0,0);
   var diff=Math.round((d-today)/86400000);
-  var en=(typeof currentLang!=="undefined" && currentLang==="en");
-  if(diff===0) return en?"Today":"Dziś"; if(diff===1) return en?"Tomorrow":"Jutro";
-  return d.toLocaleDateString(en?"en-GB":"pl-PL",{weekday:"short",day:"numeric",month:"numeric"});
+  var lg=(typeof currentLang!=="undefined") ? currentLang : "pl";
+  if(diff===0) return lg==="en"?"Today":(lg==="uk"?"Сьогодні":"Dziś");
+  if(diff===1) return lg==="en"?"Tomorrow":(lg==="uk"?"Завтра":"Jutro");
+  return d.toLocaleDateString(lg==="en"?"en-GB":(lg==="uk"?"uk-UA":"pl-PL"),{weekday:"short",day:"numeric",month:"numeric"});
 }
 var lastStatusMake = null, lastStatusCls = "info";
 function showStatus(html,cls,makeFn){
@@ -791,7 +935,7 @@ function formatElevationValue(elev, lang){
   var neg = r<0, digits = String(Math.abs(r)), grouped = "";
   while(digits.length>3){ grouped = (lang==="en" ? "," : " ") + digits.slice(-3) + grouped; digits = digits.slice(0,-3); }
   grouped = digits + grouped;
-  return (neg?"-":"") + grouped + (lang==="en" ? " m" : " m n.p.m.");
+  return (neg?"-":"") + grouped + (lang==="en" ? " m" : (lang==="uk" ? " м н.р.м." : " m n.p.m."));
 }
 function elevationMarkerY(elev){
   return 48 - fillPercent(elev, 0, 3000)/100*36;
@@ -932,7 +1076,7 @@ function formatMeters(m, lang){
 }
 function cloudBaseValueText(meters, lang){
   if(meters===null || meters===undefined) return "—";
-  return (lang==="en" ? "approx. " : "ok. ") + formatMeters(meters, lang);
+  return (lang==="en" ? "approx. " : (lang==="uk" ? "прибл. " : "ok. ")) + formatMeters(meters, lang);
 }
 function animCloudBase(meters, clear){
   var ground = '<line x1="6" y1="48" x2="108" y2="48" stroke="rgba(255,255,255,.45)" stroke-width="1.8" stroke-linecap="round"/>';
@@ -980,7 +1124,7 @@ function formatSunDistance(km, lang){
   if(km===null || km===undefined || isNaN(v)) return "—";
   var mln = Math.round(v/100000)/10;
   var s = lang==="en" ? String(mln) : String(mln).replace(".", ",");
-  return s + (lang==="en" ? " million km" : " mln km");
+  return s + (lang==="en" ? " million km" : (lang==="uk" ? " млн км" : " mln km"));
 }
 function animSunDist(altDeg, hourAngleDeg){
   var alt = Number(altDeg)||0, ha = Number(hourAngleDeg)||0;
@@ -1014,8 +1158,9 @@ function moonPhase(date){
   var idx = Math.floor(age/MOON_SYNODIC*8 + 0.5) % 8;
   return {ageDays: age, illumination: illum, phaseIndex: idx};
 }
+var MOON_NAMES_UK = ["Молодик","Серп, що росте","Перша чверть","Горбатий Місяць, що росте","Повний Місяць","Горбатий Місяць, що спадає","Остання чверть","Серп, що спадає"];
 function moonPhaseName(idx, lang){
-  var arr = lang==="en" ? MOON_NAMES_EN : MOON_NAMES_PL;
+  var arr = lang==="en" ? MOON_NAMES_EN : (lang==="uk" ? MOON_NAMES_UK : MOON_NAMES_PL);
   return arr[((idx%8)+8)%8];
 }
 function moonDiscPath(cx, cy, r, ageDays){
@@ -1069,7 +1214,16 @@ function formatDurationPl(minutes){
   if(r===0) return h+" godz.";
   return h+" godz. "+r+" min";
 }
+function formatDurationUk(minutes){
+  if(minutes===null||minutes===undefined||isNaN(minutes)) return "—";
+  var m = Math.max(0, Math.round(minutes));
+  var h = Math.floor(m/60), r = m%60;
+  if(h===0) return r+" хв";
+  if(r===0) return h+" год";
+  return h+" год "+r+" хв";
+}
 function formatDuration(minutes){
+  if(typeof currentLang!=="undefined" && currentLang==="uk") return formatDurationUk(minutes);
   if(typeof currentLang==="undefined" || currentLang!=="en") return formatDurationPl(minutes);
   if(minutes===null||minutes===undefined||isNaN(minutes)) return "—";
   var m = Math.max(0, Math.round(minutes));
@@ -1171,6 +1325,8 @@ var COMPASS_DIRS_PL = ["Północ","Północno-północny wschód","Północny ws
 var COMPASS_DIRS_EN = ["North","North-north-east","North-east","East-north-east","East","East-south-east","South-east","South-south-east","South","South-south-west","South-west","West-south-west","West","West-north-west","North-west","North-north-west"];
 var COMPASS_SHORT_PL = ["Pn","Pn-Wsch","Wsch","Pd-Wsch","Pd","Pd-Zach","Zach","Pn-Zach"];
 var COMPASS_SHORT_EN = ["N","NE","E","SE","S","SW","W","NW"];
+var COMPASS_DIRS_UK = ["Північ","Північно-північний схід","Північний схід","Східно-північний схід","Схід","Східно-південний схід","Південний схід","Південно-південний схід","Південь","Південно-південний захід","Південний захід","Західно-південний захід","Захід","Західно-північний захід","Північний захід","Північно-північний захід"];
+var COMPASS_SHORT_UK = ["Пн","Пн-Сх","Сх","Пд-Сх","Пд","Пд-Зх","Зх","Пн-Зх"];
 function normalizeDeg(deg){
   if(deg===null||deg===undefined||isNaN(deg)) return null;
   return ((deg%360)+360)%360;
@@ -1179,13 +1335,13 @@ function headingToDirection(deg, lang){
   var d = normalizeDeg(deg);
   if(d===null) return "—";
   var i = Math.round(d/22.5)%16;
-  return (lang==="en" ? COMPASS_DIRS_EN : COMPASS_DIRS_PL)[i];
+  return (lang==="en" ? COMPASS_DIRS_EN : (lang==="uk" ? COMPASS_DIRS_UK : COMPASS_DIRS_PL))[i];
 }
 function windDirShort(deg, lang){
   var d = normalizeDeg(deg);
   if(d===null) return null;
   var i = Math.round(d/45)%8;
-  return (lang==="en" ? COMPASS_SHORT_EN : COMPASS_SHORT_PL)[i];
+  return (lang==="en" ? COMPASS_SHORT_EN : (lang==="uk" ? COMPASS_SHORT_UK : COMPASS_SHORT_PL))[i];
 }
 function shortestAngleDelta(from, to){
   var f = normalizeDeg(from), t2 = normalizeDeg(to);
@@ -1207,9 +1363,9 @@ function declinationApplied(azimuth, declination){
   if(a===null) return null;
   return normalizeDeg(a + (declination||0));
 }
-function compassLang(){ return (typeof currentLang!=="undefined" && currentLang==="en") ? "en" : "pl"; }
+function compassLang(){ return (typeof currentLang!=="undefined" && (currentLang==="en" || currentLang==="uk")) ? currentLang : "pl"; }
 function compassCardinals(lang){
-  return lang==="en" ? ["N","E","S","W"] : ["Pn","Wsch","Pd","Zach"];
+  return lang==="en" ? ["N","E","S","W"] : (lang==="uk" ? ["Пн","Сх","Пд","Зх"] : ["Pn","Wsch","Pd","Zach"]);
 }
 function compassTicksSvg(){
   var s = "";
@@ -1438,20 +1594,20 @@ function dayDiff(a,b){ var x=new Date(a.getFullYear(),a.getMonth(),a.getDate());
 function holidaysForYear(y){
   var e=easterSunday(y);
   return [
-    {date:new Date(y,0,1), name:"Nowy Rok", nameEn:"New Year's Day", emoji:"🎆"},
-    {date:new Date(y,0,6), name:"Święto Trzech Króli", nameEn:"Epiphany", emoji:"👑"},
-    {date:e, name:"Niedziela Wielkanocna", nameEn:"Easter Sunday", emoji:"🐣"},
-    {date:addDays(e,1), name:"Poniedziałek Wielkanocny", nameEn:"Easter Monday", emoji:"🐣"},
-    {date:new Date(y,4,1), name:"Święto Pracy", nameEn:"Labour Day", emoji:"🛠️"},
-    {date:new Date(y,4,3), name:"Święto Konstytucji 3 Maja", nameEn:"Constitution Day", emoji:"🇵🇱"},
-    {date:addDays(e,49), name:"Zielone Świątki", nameEn:"Pentecost", emoji:"🌿"},
-    {date:addDays(e,60), name:"Boże Ciało", nameEn:"Corpus Christi", emoji:"⛪"},
-    {date:new Date(y,7,15), name:"Wniebowzięcie Najświętszej Maryi Panny", nameEn:"Assumption of Mary", emoji:"🌸"},
-    {date:new Date(y,10,1), name:"Wszystkich Świętych", nameEn:"All Saints' Day", emoji:"🕯️"},
-    {date:new Date(y,10,11), name:"Narodowe Święto Niepodległości", nameEn:"Independence Day", emoji:"🇵🇱"},
-    {date:new Date(y,11,24), name:"Wigilia Bożego Narodzenia", nameEn:"Christmas Eve", emoji:"🎄"},
-    {date:new Date(y,11,25), name:"Boże Narodzenie", nameEn:"Christmas Day", emoji:"🎄"},
-    {date:new Date(y,11,26), name:"Boże Narodzenie", nameEn:"Christmas Day", emoji:"🎄"}
+    {date:new Date(y,0,1), name:"Nowy Rok", nameEn:"New Year's Day", nameUk:"Новий рік", emoji:"🎆"},
+    {date:new Date(y,0,6), name:"Święto Trzech Króli", nameEn:"Epiphany", nameUk:"Богоявлення (Три царі)", emoji:"👑"},
+    {date:e, name:"Niedziela Wielkanocna", nameEn:"Easter Sunday", nameUk:"Великодня неділя", emoji:"🐣"},
+    {date:addDays(e,1), name:"Poniedziałek Wielkanocny", nameEn:"Easter Monday", nameUk:"Великодній понеділок", emoji:"🐣"},
+    {date:new Date(y,4,1), name:"Święto Pracy", nameEn:"Labour Day", nameUk:"День праці", emoji:"🛠️"},
+    {date:new Date(y,4,3), name:"Święto Konstytucji 3 Maja", nameEn:"Constitution Day", nameUk:"День Конституції 3 травня", emoji:"🇵🇱"},
+    {date:addDays(e,49), name:"Zielone Świątki", nameEn:"Pentecost", nameUk:"Зелені свята (Трійця)", emoji:"🌿"},
+    {date:addDays(e,60), name:"Boże Ciało", nameEn:"Corpus Christi", nameUk:"Боже Тіло", emoji:"⛪"},
+    {date:new Date(y,7,15), name:"Wniebowzięcie Najświętszej Maryi Panny", nameEn:"Assumption of Mary", nameUk:"Успіння Пресвятої Богородиці", emoji:"🌸"},
+    {date:new Date(y,10,1), name:"Wszystkich Świętych", nameEn:"All Saints' Day", nameUk:"День усіх святих", emoji:"🕯️"},
+    {date:new Date(y,10,11), name:"Narodowe Święto Niepodległości", nameEn:"Independence Day", nameUk:"День незалежності Польщі", emoji:"🇵🇱"},
+    {date:new Date(y,11,24), name:"Wigilia Bożego Narodzenia", nameEn:"Christmas Eve", nameUk:"Святвечір", emoji:"🎄"},
+    {date:new Date(y,11,25), name:"Boże Narodzenie", nameEn:"Christmas Day", nameUk:"Різдво Христове", emoji:"🎄"},
+    {date:new Date(y,11,26), name:"Boże Narodzenie", nameEn:"Christmas Day", nameUk:"Різдво Христове", emoji:"🎄"}
   ];
 }
 function nextHoliday(now){
@@ -1461,26 +1617,38 @@ function nextHoliday(now){
   for(var i=0;i<list.length;i++){ var diff=dayDiff(t,list[i].date); if(diff>=0 && (bestDiff===null||diff<bestDiff)){ best=list[i]; bestDiff=diff; } }
   return {holiday:best, diff:bestDiff};
 }
-function hbLang(){ return (typeof currentLang!=="undefined" && currentLang==="en") ? "en" : "pl"; }
-function holidayName(h){ return hbLang()==="en" ? (h.nameEn||h.name) : h.name; }
+function hbLang(){ return (typeof currentLang!=="undefined" && (currentLang==="en" || currentLang==="uk")) ? currentLang : "pl"; }
+function holidayName(h){ var l=hbLang(); return l==="en" ? (h.nameEn||h.name) : (l==="uk" ? (h.nameUk||h.name) : h.name); }
 function holidayDotLabel(i, n){
-  return hbLang()==="en" ? "Holiday "+i+" of "+n : "Święto "+i+" z "+n;
+  var l=hbLang();
+  if(l==="en") return "Holiday "+i+" of "+n;
+  if(l==="uk") return "Свято "+i+" з "+n;
+  return "Święto "+i+" z "+n;
+}
+function ukDaysWord(n){
+  var a=Math.abs(n)%100, b=Math.abs(n)%10;
+  if(a>10 && a<20) return "днів";
+  if(b>1 && b<5) return "дні";
+  if(b===1) return "день";
+  return "днів";
 }
 function daysLabel(n){
   if(hbLang()==="en"){ if(n===1) return "tomorrow"; return "in "+n+" days"; }
+  if(hbLang()==="uk"){ if(n===1) return "завтра"; return "через "+n+" "+ukDaysWord(n); }
   if(n===1) return "jutro"; return "za "+n+" dni";
 }
 function holidayBadgeText(now){
   var res=nextHoliday(now);
   if(!res.holiday || res.diff>14) return null;
-  if(res.diff===0) return res.holiday.emoji+(hbLang()==="en" ? " Today: " : " Dziś: ")+holidayName(res.holiday);
+  if(res.diff===0) return res.holiday.emoji+(hbLang()==="en" ? " Today: " : (hbLang()==="uk" ? " Сьогодні: " : " Dziś: "))+holidayName(res.holiday);
   return res.holiday.emoji+" "+holidayName(res.holiday)+" "+daysLabel(res.diff);
 }
 // Duży baner odliczania: rotacja najbliższych świąt z żywym odliczaniem co sekundę
 var MONTHS_PL=["stycznia","lutego","marca","kwietnia","maja","czerwca","lipca","sierpnia","września","października","listopada","grudnia"];
 var MONTHS_EN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var MONTHS_UK=["січня","лютого","березня","квітня","травня","червня","липня","серпня","вересня","жовтня","листопада","грудня"];
 var HOLIDAY_ROTATE_TICKS=6; // rotacja co 6 ticków (6 sekund)
-function formatHolidayDate(d){ return d.getDate()+" "+(hbLang()==="en" ? MONTHS_EN[d.getMonth()] : MONTHS_PL[d.getMonth()])+" "+d.getFullYear(); }
+function formatHolidayDate(d){ var l=hbLang(); return d.getDate()+" "+(l==="en" ? MONTHS_EN[d.getMonth()] : (l==="uk" ? MONTHS_UK[d.getMonth()] : MONTHS_PL[d.getMonth()]))+" "+d.getFullYear(); }
 function upcomingHolidays(now, count){
   var t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   var list=holidaysForYear(t.getFullYear()).concat(holidaysForYear(t.getFullYear()+1));
@@ -1502,6 +1670,12 @@ function formatCountdown(ms){
   var h=Math.floor((total%86400)/3600);
   var m=Math.floor((total%3600)/60);
   var s=total%60;
+  if(hbLang()==="uk"){
+    if(d>0) return d+" "+ukDaysWord(d)+" "+h+" год "+m+" хв "+s+" с";
+    if(h>0) return h+" год "+m+" хв "+s+" с";
+    if(m>0) return m+" хв "+s+" с";
+    return s+" с";
+  }
   if(hbLang()==="en"){
     if(d>0) return d+(d===1?" day ":" days ")+h+" h "+m+" min "+s+" s";
     if(h>0) return h+" h "+m+" min "+s+" s";
@@ -1537,9 +1711,9 @@ function holidaySlide(now, idx){
   var midnight=new Date(h.date.getFullYear(),h.date.getMonth(),h.date.getDate());
   return {
     holiday:h, index:i, total:list.length, isToday:isToday,
-    title: isToday ? h.emoji+(hbLang()==="en" ? " Today: " : " Dziś: ")+holidayName(h)+"!" : h.emoji+" "+holidayName(h),
+    title: isToday ? h.emoji+(hbLang()==="en" ? " Today: " : (hbLang()==="uk" ? " Сьогодні: " : " Dziś: "))+holidayName(h)+"!" : h.emoji+" "+holidayName(h),
     dateText: formatHolidayDate(h.date),
-    countdownText: isToday ? "" : (hbLang()==="en" ? "in " : "za ")+formatCountdown(midnight-now)
+    countdownText: isToday ? "" : (hbLang()==="en" ? "in " : (hbLang()==="uk" ? "через " : "za "))+formatCountdown(midnight-now)
   };
 }
 function holidayPeriod(now){
@@ -2257,7 +2431,7 @@ function render(w, air, name, lat, lon, at){
   $("bigTemp").textContent = fmt(c.temperature_2m,1)+"°C";
   $("bigDesc").textContent = desc[1]+" "+desc[0];
   var now = lastWeatherData.at;
-  $("upd").textContent = t("updatedAt")+now.toLocaleTimeString(currentLang==="en"?"en-GB":"pl-PL",{hour:"2-digit",minute:"2-digit"})+" • "+fmt(lat,3)+", "+fmt(lon,3);
+  $("upd").textContent = t("updatedAt")+now.toLocaleTimeString(currentLang==="en"?"en-GB":(currentLang==="uk"?"uk-UA":"pl-PL"),{hour:"2-digit",minute:"2-digit"})+" • "+fmt(lat,3)+", "+fmt(lon,3);
 
   var dp = (c.temperature_2m!==undefined && c.relative_humidity_2m) ? dewPoint(c.temperature_2m,c.relative_humidity_2m) : null;
   var d0 = (w.daily||{});
@@ -2336,7 +2510,7 @@ function render(w, air, name, lat, lon, at){
 
 function searchTown(){
   var T = (typeof t==="function") ? t : function(k, pl){ return pl; };
-  var gl = (typeof currentLang!=="undefined" && currentLang==="en") ? "en" : "pl";
+  var gl = (typeof currentLang!=="undefined" && (currentLang==="en" || currentLang==="uk")) ? currentLang : "pl";
   var q = $("q").value.trim();
   if(!q) return;
   var box = $("searchResults");
@@ -2518,9 +2692,10 @@ function markAppReady(){
   var overlay = $("appLoading");
   if(overlay){ overlay.classList.add("hidden"); overlay.style.display = "none"; if(overlay.parentNode) overlay.parentNode.removeChild(overlay); }
 }
-var btnLangPl = $("btnLangPl"), btnLangEn = $("btnLangEn");
+var btnLangPl = $("btnLangPl"), btnLangEn = $("btnLangEn"), btnLangUa = $("btnLangUa");
 if(btnLangPl) btnLangPl.addEventListener("click", function(){ setLang("pl"); });
 if(btnLangEn) btnLangEn.addEventListener("click", function(){ setLang("en"); });
+if(btnLangUa) btnLangUa.addEventListener("click", function(){ setLang("uk"); });
 try{
   setLang(currentLang);
   renderHolidayAccent();
