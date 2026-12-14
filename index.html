@@ -37,15 +37,15 @@
   .headwrap{position:relative;overflow:hidden;border-radius:18px;padding:2px}
   .headwrap>*{position:relative;z-index:1}
   .headwrap .decor-layer{position:absolute;inset:0;pointer-events:none;z-index:0}
-  .holiday-banner{display:block;width:100%;margin:2px 0 0;padding:10px 14px 4px;border-radius:18px;text-align:center;background:linear-gradient(145deg,#0d2b1f,#123a2a 55%,#1a237e);border:1px solid rgba(255,255,255,.16);box-shadow:0 0 18px rgba(46,125,50,.25);color:#eef2ff;touch-action:pan-y}
+  .holiday-banner{display:block;width:100%;margin:2px 0 0;padding:6px 14px 2px;border-radius:18px;text-align:center;background:linear-gradient(145deg,#0d2b1f,#123a2a 55%,#1a237e);border:1px solid rgba(255,255,255,.16);box-shadow:0 0 18px rgba(46,125,50,.25);color:#eef2ff;touch-action:pan-y}
   .hb-inner{animation:hbFade .3s ease}
   @keyframes hbFade{from{opacity:0}to{opacity:1}}
-  .hb-title{font-size:18px;font-weight:800;line-height:1.3}
-  .hb-date{font-size:13.5px;color:#cfe3d4;margin-top:1px}
-  .hb-count{font-size:15px;font-weight:700;color:#e8f5e9;margin-top:2px;font-variant-numeric:tabular-nums}
+  .hb-title{font-size:17px;font-weight:800;line-height:1.15}
+  .hb-date{font-size:12.5px;line-height:1.15;color:#cfe3d4;margin-top:0}
+  .hb-count{font-size:14px;line-height:1.15;font-weight:700;color:#e8f5e9;margin-top:0;font-variant-numeric:tabular-nums}
   .hb-dots{margin-top:0;display:flex;justify-content:center;gap:2px}
-  .hb-dot{width:28px;height:28px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
-  .hb-dot::after{content:"";width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25)}
+  .hb-dot{width:32px;height:20px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+  .hb-dot::after{content:"";width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25)}
   .hb-dot.on::after{background:#a5d6a7}
   .flake{position:absolute;top:-6px;border-radius:50%;background:rgba(255,255,255,.55);animation:fall linear infinite}
   @keyframes fall{0%{transform:translateY(0);opacity:0}15%{opacity:.55}100%{transform:translateY(110px);opacity:0}}
@@ -55,13 +55,35 @@
   .btn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:700;color:#08101f;background:linear-gradient(135deg,#4fc3f7,#81d4fa);cursor:pointer;margin:8px 0}
   .btn:active{opacity:.85}
   .btn2{background:linear-gradient(135deg,#ba68c8,#f48fb1);color:#1a0b1e}
-  .search-card{background:#101830;border-radius:18px;padding:10px 12px;margin:6px 0 8px;border:1px solid rgba(255,255,255,.08)}
-  .search-label{font-size:13px;font-weight:600;color:#9fb0d8;margin-bottom:6px}
-  .btn-row{display:flex;gap:8px;margin:8px 0}
-  .btn-small{flex:1;width:auto;min-height:46px;margin:0;padding:10px 8px;font-size:15px;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center}
-  .row{display:flex;gap:8px}
-  .row input{flex:1;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:#141c36;color:#eef2ff;padding:10px 12px;font-size:16px;min-height:44px;min-width:0}
-  .row button{border:0;border-radius:14px;padding:10px 16px;font-size:15px;font-weight:700;min-height:44px;background:linear-gradient(135deg,#81c784,#aed581);color:#0c1a0c;cursor:pointer}
+  .search-card{background:#101830;border-radius:16px;padding:6px 8px;margin:6px 0 8px;width:100%;border:1px solid rgba(255,255,255,.08)}
+  .tabs-row{display:flex;gap:6px;margin:8px 0}
+  .tab-btn{flex:1;min-width:0;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:9px 4px;min-height:44px;background:#101830;color:#c7d2f5;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+  .tab-btn.tab-gps{background:linear-gradient(135deg,rgba(79,195,247,.28),rgba(129,212,250,.18))}
+  .tab-btn.tab-empty{color:#8fa3d9;border-style:dashed;font-weight:600}
+  .tab-btn.tab-active{background:linear-gradient(135deg,#4fc3f7,#81d4fa);color:#08101f;border-color:transparent;box-shadow:0 0 0 2px rgba(129,212,250,.55)}
+  .tab-assign{background:#101830;border:1px solid rgba(129,212,250,.4);border-radius:16px;padding:12px;margin:8px 0;line-height:1.45;font-size:14.5px}
+  .tab-assign .ta-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .tab-assign button{flex:1;min-width:140px;border:0;border-radius:12px;padding:11px 10px;font-size:14.5px;font-weight:800;cursor:pointer}
+  .tab-assign .ta-current{background:linear-gradient(135deg,#81c784,#aed581);color:#0c1a0c}
+  .tab-assign .ta-other{background:linear-gradient(135deg,#4fc3f7,#81d4fa);color:#08101f}
+  .tab-assign .ta-cancel{background:rgba(255,255,255,.1);color:#dbe4ff;flex:0 0 auto;min-width:0}
+  .range-tabs{display:flex;gap:6px;margin:14px 0 8px}
+  .range-btn{flex:1;min-width:0;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:9px 2px;min-height:42px;background:#101830;color:#c7d2f5;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .range-btn.range-active{background:linear-gradient(135deg,#4fc3f7,#81d4fa);color:#08101f;border-color:transparent;box-shadow:0 0 0 2px rgba(129,212,250,.55)}
+  .range-note{font-size:13px;color:#b9c6ee;background:#101830;border:1px solid rgba(129,212,250,.3);border-radius:14px;padding:10px 12px;margin:0 0 8px;line-height:1.45}
+  .range-badge{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+  .badge-forecast{background:rgba(129,199,132,.25);color:#a5d6a7}
+  .badge-climate{background:rgba(255,213,79,.2);color:#ffe082}
+  .badge-now{background:rgba(79,195,247,.3);color:#b3e5fc}
+  .day.agg .dn{width:124px}
+  .day.day-climate{border-style:dashed}
+  .day.day-current{outline:2px solid rgba(129,212,250,.6);outline-offset:-2px}
+  .range-msg{border-radius:14px;padding:14px;margin:8px 0;font-size:14.5px;line-height:1.5;background:#101830;border:1px solid rgba(255,255,255,.1)}
+  .range-msg.err{background:#4a1420;border-color:#ff8a80}
+  .range-msg button{margin-top:10px;border:0;border-radius:12px;padding:10px 16px;font-size:14.5px;font-weight:800;cursor:pointer;background:linear-gradient(135deg,#4fc3f7,#81d4fa);color:#08101f}
+  .row{display:flex;gap:6px}
+  .row input{flex:1;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:#141c36;color:#eef2ff;padding:8px 10px;font-size:16px;min-height:44px;min-width:0}
+  .row button{border:0;border-radius:14px;padding:8px 12px;font-size:15px;font-weight:700;min-height:44px;background:linear-gradient(135deg,#81c784,#aed581);color:#0c1a0c;cursor:pointer}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;grid-auto-rows:auto;align-items:stretch}
   .tile{border-radius:18px;padding:8px 12px 10px;border:1px solid rgba(255,255,255,.08);position:relative;min-width:0;overflow:hidden;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:flex;flex-direction:column}
   .tile.dragging{z-index:10;box-shadow:0 14px 30px rgba(0,0,0,.45);opacity:.96}
@@ -257,7 +279,6 @@
 </div>
 
 <div class="search-card">
-  <div class="search-label" data-i18n="searchLabel">Wpisz miejscowość:</div>
   <div class="row">
     <input id="q" type="text" placeholder="np. Warszawa" data-i18n-ph="searchPlaceholder" autocomplete="off">
     <button id="btnSearch" data-i18n="searchBtn">Szukaj</button>
@@ -265,10 +286,9 @@
   <div id="searchResults"></div>
 </div>
 
-<div class="btn-row">
-  <button class="btn btn-small" id="btnGps">📍 Moja lokalizacja</button>
-  <button class="btn btn2 btn-small" id="btnRefreshTop">🔄 Odśwież</button>
-</div>
+
+<div class="tabs-row" id="tabsRow" role="tablist"></div>
+<div id="tabAssign" class="tab-assign hidden"></div>
 
 <div id="gpsHelpPanel" class="msg err hidden" role="alert">
   <b id="gpsHelpTitle"></b><br>
@@ -294,34 +314,35 @@
   <div id="tilesHint" class="tiles-hint" data-i18n="tilesHint">Przytrzymaj kafelek i przeciągnij, aby zamienić kolejność</div>
   <div id="dataUpdated" class="data-updated hidden"></div>
 
-  <h2 data-i18n="hourlyTitle">Prognoza godzinowa (24 h)</h2>
+  <div class="range-tabs" id="rangeTabs" role="tablist"></div>
+  <div id="rangeNote" class="range-note hidden"></div>
   <div class="hours" id="hours"></div>
+  <div id="days" class="hidden"></div>
+  <div id="weeks" class="hidden"></div>
+  <div id="months" class="hidden"></div>
+  <div id="years" class="hidden"></div>
 
-  <h2 data-i18n="dailyTitle">Prognoza 7-dniowa</h2>
-  <div id="days"></div>
-
-  <button class="btn btn2" id="btnRefresh" data-i18n="refreshDataBtn">🔄 Odśwież dane</button>
 </div>
 
 <section class="download-card" id="downloadSection">
   <h2 data-i18n="downloadTitle">📱 Aplikacja na Androida</h2>
   <p data-i18n="downloadText">Na iPhonie używaj tej strony jako aplikacji webowej. Na Androida możesz pobrać aplikację Pogoda jako plik APK.</p>
-  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/1426509702894499/ny82gihgntmzzbj2rbyu43wl/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
+  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/1692248722347982/o6gnxut7oq72ypcg5c5s75ru/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
   <div class="download-panel hidden" id="downloadPanel">
     <b data-i18n="downloadPanelTitle">Pobierz aplikację w 2 krokach:</b>
     <div data-i18n="downloadPanelSteps">1. Kliknij „Kopiuj link”. 2. Otwórz nową kartę przeglądarki, wklej link w pasek adresu i zatwierdź — pobieranie wystartuje od razu.</div>
     <div class="copy-row">
-      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/1426509702894499/ny82gihgntmzzbj2rbyu43wl/Pogoda.apk" aria-label="Link do pobrania aplikacji">
+      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/1692248722347982/o6gnxut7oq72ypcg5c5s75ru/Pogoda.apk" aria-label="Link do pobrania aplikacji">
       <button type="button" id="btnCopyDownload" data-i18n="copyDownloadBtn">📋 Kopiuj link</button>
     </div>
     <div class="copy-status" id="copyDownloadStatus"></div>
-    <a class="direct-link" href="https://muse.ai/files/707885629064323/1426509702894499/ny82gihgntmzzbj2rbyu43wl/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
+    <a class="direct-link" href="https://muse.ai/files/707885629064323/1692248722347982/o6gnxut7oq72ypcg5c5s75ru/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
   </div>
 </section>
 
 <footer>
   <span data-i18n="copyright">© 2026 Jacek Świerczek. Wszystkie prawa zastrzeżone. Właściciel aplikacji: Jacek Świerczek.</span><br>
-  <span id="versionLine">Wersja aplikacji: 1.17</span><br>
+  <span id="versionLine">Wersja aplikacji: 1.18</span><br>
   <span data-i18n="dataAttribution">Dane pogodowe: Open-Meteo (open-meteo.com)</span>
   <div class="footer-links"><a href="https://muse.ai/s/pogoda-strona-aplikacji-txb7cbxu1xxxdoxh/1fJo9TMKGDDzi5jQoWyQtUxWfXlARa_Wc1ZRahQcq0c" target="_blank" rel="noopener" data-i18n="appPageLink">Strona aplikacji Pogoda</a></div>
 </footer>
@@ -415,22 +436,18 @@ var I18N = {
     appSubtitle: "Dokładna pogoda dla miejsca, w którym jesteś",
     close: "Zamknij",
     openAppPage: "Otwórz stronę aplikacji",
-    searchLabel: "Wpisz miejscowość:",
     searchPlaceholder: "np. Warszawa",
     searchBtn: "Szukaj",
     searching: "Szukam…",
     searchNoResults: "Nie znaleziono takiej miejscowości.",
     searchError: "Błąd wyszukiwania — sprawdź internet.",
-    myLocation: "📍 Moja lokalizacja",
-    refreshBtn: "🔄 Odśwież",
-    refreshDataBtn: "🔄 Odśwież dane",
     permBlockedTitle: "Zgoda na lokalizację jest zablokowana.",
     permBlockedBody: "Zezwól przeglądarce na lokalizację dla tej strony, a potem kliknij „Spróbuj ponownie”.",
     locOffTitle: "Lokalizacja w telefonie jest wyłączona.",
     locOffBody: "Włącz lokalizację (GPS) w ustawieniach telefonu i wróć do aplikacji — pogoda pobierze się sama.",
     detailsTitle: "Szczegóły",
     hourlyTitle: "Prognoza godzinowa (24 h)",
-    dailyTitle: "Prognoza 7-dniowa",
+    dailyTitle: "Prognoza 14-dniowa",
     tilesHint: "Przytrzymaj kafelek i przeciągnij, aby zamienić kolejność",
     copyright: "© 2026 Jacek Świerczek. Wszystkie prawa zastrzeżone. Właściciel aplikacji: Jacek Świerczek.",
     appVersion: "Wersja aplikacji:",
@@ -530,7 +547,37 @@ var I18N = {
     today: "Dziś",
     tomorrow: "Jutro",
     unknownWeather: "Nieznana pogoda",
-    holidayDotLabel: "Święto {i} z {n}"
+    holidayDotLabel: "Święto {i} z {n}",
+    tabGps: "📍 Moja",
+    tabAdd: "+ Dodaj",
+    tabAssignTitle: "Przypisz miejscowość do zakładki {n}:",
+    tabAssignCurrent: "Przypisz: {name}",
+    tabAssignOther: "Wpisz inną miejscowość",
+    tabAssignHint: "Wpisz nazwę miejscowości powyżej i wybierz ją z listy — zapisze się w zakładce {n}.",
+    tabRemoveConfirm: "Usunąć „{name}” z zakładki?",
+    tabCancel: "Anuluj",
+    rangeHours: "Godziny",
+    rangeDays: "Dni",
+    rangeWeeks: "Tygodnie",
+    rangeMonths: "Miesiące",
+    rangeYears: "Lata",
+    badgeForecast: "prognoza",
+    badgeClimate: "klimat",
+    badgeNow: "teraz",
+    weeksNote: "Pierwsze tygodnie to prawdziwa prognoza (do 16 dni). Kolejne tygodnie to orientacyjne średnie klimatyczne — to nie jest prognoza.",
+    climateNote: "Średnie klimatyczne z lat {from}–{to} dla tej lokalizacji (dane historyczne Open-Meteo). To nie jest prognoza — pokazuje typową pogodę w tym okresie.",
+    climateLoading: "Pobieram dane klimatyczne…",
+    climateError: "Nie udało się pobrać danych klimatycznych. Sprawdź połączenie z internetem.",
+    avgTempLabel: "śr. {v}°",
+    avgMaxMin: "śr. maks. {max}° • śr. min. {min}°",
+    precipAvgMonth: "opady ~{v} mm/mies.",
+    precipDaysAvg: "dni z opadami ~{v}",
+    snowDaysAvg: "dni ze śniegiem ~{v}",
+    precipSumLabel: "opady ~{v} mm",
+    precipProbMax: "szansa opadów do {v}%",
+    weekPartial: "({n} dni)",
+    yearsAvgLabel: "Średnia {from}–{to}",
+    absExtremes: "rekordy: {min}° / {max}°"
   },
   en: {
     appTitle: "🌦️ Weather",
@@ -538,22 +585,18 @@ var I18N = {
     appSubtitle: "Accurate weather for where you are",
     close: "Close",
     openAppPage: "Open the app page",
-    searchLabel: "Enter a town:",
     searchPlaceholder: "e.g. Warsaw",
     searchBtn: "Search",
     searching: "Searching…",
     searchNoResults: "No such place found.",
     searchError: "Search failed — check your internet connection.",
-    myLocation: "📍 My location",
-    refreshBtn: "🔄 Refresh",
-    refreshDataBtn: "🔄 Refresh data",
     permBlockedTitle: "Location permission is blocked.",
     permBlockedBody: "Allow this site to use your location in the browser, then tap “Try again”.",
     locOffTitle: "Location on your phone is turned off.",
     locOffBody: "Turn on location (GPS) in your phone settings and come back — the weather will load automatically.",
     detailsTitle: "Details",
     hourlyTitle: "Hourly forecast (24 h)",
-    dailyTitle: "7-day forecast",
+    dailyTitle: "14-day forecast",
     tilesHint: "Long-press a tile and drag to rearrange",
     copyright: "© 2026 Jacek Świerczek. All rights reserved. App owner: Jacek Świerczek.",
     appVersion: "App version:",
@@ -653,7 +696,37 @@ var I18N = {
     today: "Today",
     tomorrow: "Tomorrow",
     unknownWeather: "Unknown weather",
-    holidayDotLabel: "Holiday {i} of {n}"
+    holidayDotLabel: "Holiday {i} of {n}",
+    tabGps: "📍 Mine",
+    tabAdd: "+ Add",
+    tabAssignTitle: "Assign a town to tab {n}:",
+    tabAssignCurrent: "Assign: {name}",
+    tabAssignOther: "Type another town",
+    tabAssignHint: "Type a town name above and pick it from the list — it will be saved in tab {n}.",
+    tabRemoveConfirm: "Remove “{name}” from this tab?",
+    tabCancel: "Cancel",
+    rangeHours: "Hours",
+    rangeDays: "Days",
+    rangeWeeks: "Weeks",
+    rangeMonths: "Months",
+    rangeYears: "Years",
+    badgeForecast: "forecast",
+    badgeClimate: "climate",
+    badgeNow: "now",
+    weeksNote: "The first weeks are a real forecast (up to 16 days). The following weeks are indicative climate averages — not a forecast.",
+    climateNote: "Climate averages for {from}–{to} for this location (Open-Meteo historical data). This is not a forecast — it shows typical weather for this period.",
+    climateLoading: "Loading climate data…",
+    climateError: "Couldn't load climate data. Check your internet connection.",
+    avgTempLabel: "avg {v}°",
+    avgMaxMin: "avg max {max}° • avg min {min}°",
+    precipAvgMonth: "precip. ~{v} mm/mo",
+    precipDaysAvg: "precip. days ~{v}",
+    snowDaysAvg: "snow days ~{v}",
+    precipSumLabel: "precip. ~{v} mm",
+    precipProbMax: "precip. chance up to {v}%",
+    weekPartial: "({n} days)",
+    yearsAvgLabel: "Average {from}–{to}",
+    absExtremes: "records: {min}° / {max}°"
   },
   uk: {
     appTitle: "🌦️ Погода",
@@ -661,22 +734,18 @@ var I18N = {
     appSubtitle: "Точна погода для місця, де ви перебуваєте",
     close: "Закрити",
     openAppPage: "Відкрити сторінку застосунку",
-    searchLabel: "Введіть населений пункт:",
     searchPlaceholder: "напр. Варшава",
     searchBtn: "Шукати",
     searching: "Шукаю…",
     searchNoResults: "Такого населеного пункту не знайдено.",
     searchError: "Помилка пошуку — перевірте інтернет.",
-    myLocation: "📍 Моє місцезнаходження",
-    refreshBtn: "🔄 Оновити",
-    refreshDataBtn: "🔄 Оновити дані",
     permBlockedTitle: "Дозвіл на місцезнаходження заблоковано.",
     permBlockedBody: "Телефон більше не покаже вікно дозволу, але ви можете ввімкнути його одним натисканням — я відкрию відповідні налаштування застосунку. Увімкніть там <b>Місцезнаходження → Дозволити</b> і поверніться до застосунку — погода завантажиться сама.",
     locOffTitle: "Місцезнаходження на телефоні вимкнено.",
     locOffBody: "Увімкніть місцезнаходження (GPS) у налаштуваннях телефону й поверніться до застосунку — погода завантажиться сама.",
     detailsTitle: "Деталі",
     hourlyTitle: "Погодинний прогноз (24 год)",
-    dailyTitle: "Прогноз на 7 днів",
+    dailyTitle: "Прогноз на 14 днів",
     tilesHint: "Утримуйте плитку й перетягніть, щоб змінити порядок",
     copyright: "© 2026 Jacek Świerczek. Усі права захищено. Власник застосунку: Jacek Świerczek.",
     appVersion: "Версія застосунку:",
@@ -693,7 +762,7 @@ var I18N = {
     gpsLocating: "Визначаю ваше місцезнаходження GPS…",
     gpsUnsupported: "Ваш пристрій не підтримує GPS. Введіть населений пункт у пошуку вище.",
     gpsFailedPrefix: "Не вдалося визначити місцезнаходження GPS. ",
-    gpsErrDenied: "У доступі до місцезнаходження відмовлено — натисніть кнопку місцезнаходження, щоб спробувати ще раз, або введіть населений пункт у пошуку вище.",
+    gpsErrDenied: "У доступі до місцезнаходження відмовлено — натисніть вкладку «📍 Моє», щоб спробувати ще раз, або введіть населений пункт у пошуку вище.",
     gpsErrUnavailable: "Місцезнаходження недоступне — перевірте, чи ввімкнено місцезнаходження (GPS) на телефоні, або введіть населений пункт вище.",
     gpsErrTimeout: "Час очікування сигналу GPS вичерпано — спробуйте ще раз або введіть населений пункт вище.",
     gpsErrGeneric: "Спробуйте ще раз або введіть населений пункт у пошуку вище.",
@@ -776,7 +845,37 @@ var I18N = {
     today: "Сьогодні",
     tomorrow: "Завтра",
     unknownWeather: "Невідома погода",
-    holidayDotLabel: "Свято {i} з {n}"
+    holidayDotLabel: "Свято {i} з {n}",
+    tabGps: "📍 Моє",
+    tabAdd: "+ Додати",
+    tabAssignTitle: "Призначити населений пункт до вкладки {n}:",
+    tabAssignCurrent: "Призначити: {name}",
+    tabAssignOther: "Ввести інший населений пункт",
+    tabAssignHint: "Введіть назву населеного пункту вище й оберіть його зі списку — він збережеться у вкладці {n}.",
+    tabRemoveConfirm: "Видалити «{name}» із вкладки?",
+    tabCancel: "Скасувати",
+    rangeHours: "Години",
+    rangeDays: "Дні",
+    rangeWeeks: "Тижні",
+    rangeMonths: "Місяці",
+    rangeYears: "Роки",
+    badgeForecast: "прогноз",
+    badgeClimate: "клімат",
+    badgeNow: "зараз",
+    weeksNote: "Перші тижні — справжній прогноз (до 16 днів). Наступні тижні — орієнтовні кліматичні середні, це не прогноз.",
+    climateNote: "Кліматичні середні за {from}–{to} роки для цього місця (історичні дані Open-Meteo). Це не прогноз — це типова погода в цей період.",
+    climateLoading: "Завантажую кліматичні дані…",
+    climateError: "Не вдалося завантажити кліматичні дані. Перевірте з'єднання з інтернетом.",
+    avgTempLabel: "сер. {v}°",
+    avgMaxMin: "сер. макс. {max}° • сер. мін. {min}°",
+    precipAvgMonth: "опади ~{v} мм/міс.",
+    precipDaysAvg: "днів з опадами ~{v}",
+    snowDaysAvg: "днів зі снігом ~{v}",
+    precipSumLabel: "опади ~{v} мм",
+    precipProbMax: "ймовірність опадів до {v}%",
+    weekPartial: "({n} дні)",
+    yearsAvgLabel: "Середнє {from}–{to}",
+    absExtremes: "рекорди: {min}° / {max}°"
   }
 };
 function initialLang(saved, navLang){
@@ -815,8 +914,7 @@ function applyStaticI18n(){
   for(i=0;i<nodes.length;i++){ el=nodes[i]; key=el.getAttribute("data-i18n-ph"); if(key) el.setAttribute("placeholder", t(key)); }
   try{ nodes = document.querySelectorAll("[data-i18n-aria]"); }catch(e){ nodes = []; }
   for(i=0;i<nodes.length;i++){ el=nodes[i]; key=el.getAttribute("data-i18n-aria"); if(key) el.setAttribute("aria-label", t(key)); }
-  var vl = $("versionLine"); if(vl) vl.textContent = t("appVersion")+" 1.17";
-  var rt = $("btnRefreshTop"); if(rt) rt.textContent = t("refreshBtn");
+  var vl = $("versionLine"); if(vl) vl.textContent = t("appVersion")+" 1.18";
 }
 function updateLangButtons(){
   var pl = $("btnLangPl"), en = $("btnLangEn"), ua = $("btnLangUa");
@@ -834,6 +932,8 @@ function rerenderForLang(){
   updateLangButtons();
   if(typeof renderHolidayBanner==="function") renderHolidayBanner(new Date(), false);
   if(typeof updateGpsUi==="function") updateGpsUi();
+  if(typeof renderTabs==="function") renderTabs();
+  if(typeof renderRangeTabs==="function") renderRangeTabs();
   if(typeof lastDataUpdate!=="undefined" && lastDataUpdate) markDataUpdated(lastDataUpdate);
   if(typeof updateIosHint==="function") updateIosHint();
   if(typeof refreshGpsHelpTexts==="function") refreshGpsHelpTexts();
@@ -2302,6 +2402,541 @@ try { var saved = safeStorage.getItem("pogoda_loc"); if(saved) currentLoc = JSON
 
 function saveLoc(loc){ currentLoc = loc; try{ safeStorage.setItem("pogoda_loc", JSON.stringify(loc)); }catch(e){} }
 
+/* TABS-BEGIN */
+// ---- Zakładki miejscowości (1.18): 1 = zawsze GPS, 2–4 przypisuje użytkownik ----
+// Zapis: localStorage "pogoda-tabs-v1" = {active:0..3|-1, tabs:[null, loc|null, loc|null, loc|null]}
+// loc = {lat, lon, name}. active -1 = wyświetlane miasto spoza zakładek (ręczne wyszukiwanie).
+var TABS_KEY = "pogoda-tabs-v1";
+var townTabs = [null, null, null, null];
+var activeTab = 0;
+var pendingAssignTab = null;
+function tabsStore(){ return (typeof safeStorage!=="undefined" && safeStorage) ? safeStorage : localStorage; }
+function validTabLoc(x){
+  return !!(x && isFinite(Number(x.lat)) && isFinite(Number(x.lon)) && x.name);
+}
+function loadTabsState(){
+  townTabs = [null, null, null, null];
+  activeTab = 0;
+  try{
+    var raw = tabsStore().getItem(TABS_KEY);
+    if(!raw) return;
+    var st = JSON.parse(raw);
+    if(st && st.tabs){
+      for(var i=1;i<4;i++){
+        if(validTabLoc(st.tabs[i]))
+          townTabs[i] = {lat:Number(st.tabs[i].lat), lon:Number(st.tabs[i].lon), name:String(st.tabs[i].name)};
+      }
+    }
+    if(st && (st.active===-1 || (st.active>=0 && st.active<=3))) activeTab = st.active;
+    if(activeTab>0 && !townTabs[activeTab]) activeTab = 0;
+  }catch(e){}
+}
+function saveTabsState(){
+  try{ tabsStore().setItem(TABS_KEY, JSON.stringify({active:activeTab, tabs:townTabs})); }catch(e){}
+}
+function shortTabName(name){
+  var s = String(name||"").split(",")[0].trim();
+  return s || String(name||"");
+}
+function hideTabAssign(){
+  var p = $("tabAssign");
+  if(p){ p.classList.add("hidden"); p.textContent = ""; }
+}
+function assignTab(i, loc){
+  if(i<1 || i>3 || !validTabLoc(loc)) return false;
+  townTabs[i] = {lat:Number(loc.lat), lon:Number(loc.lon), name:String(loc.name)};
+  pendingAssignTab = null;
+  hideTabAssign();
+  activeTab = i;
+  saveTabsState();
+  renderTabs();
+  saveLoc(townTabs[i]);
+  loadWeather(townTabs[i].lat, townTabs[i].lon, townTabs[i].name);
+  return true;
+}
+function removeTab(i){
+  if(i<1 || i>3 || !townTabs[i]) return false;
+  townTabs[i] = null;
+  if(activeTab===i) activeTab = -1;
+  saveTabsState();
+  renderTabs();
+  return true;
+}
+function openTabAssign(i){
+  pendingAssignTab = i;
+  var p = $("tabAssign");
+  if(!p) return;
+  p.textContent = "";
+  var title = document.createElement("div");
+  title.textContent = tf("tabAssignTitle", "Przypisz miejscowość do zakładki {n}:", {n:i+1});
+  p.appendChild(title);
+  var btns = document.createElement("div");
+  btns.className = "ta-btns";
+  if(currentLoc && validTabLoc(currentLoc)){
+    var bc = document.createElement("button");
+    bc.className = "ta-current";
+    bc.textContent = tf("tabAssignCurrent", "Przypisz: {name}", {name:shortTabName(displayLocName(currentLoc.name))});
+    bc.addEventListener("click", function(){ assignTab(i, currentLoc); });
+    btns.appendChild(bc);
+  }
+  var bo = document.createElement("button");
+  bo.className = "ta-other";
+  bo.textContent = t("tabAssignOther", "Wpisz inną miejscowość");
+  bo.addEventListener("click", function(){
+    hideTabAssign();
+    var q = $("q");
+    if(q){ q.value = ""; q.focus(); }
+    showStatus(tf("tabAssignHint", "Wpisz nazwę miejscowości powyżej i wybierz ją z listy — zapisze się w zakładce {n}.", {n:i+1}), "");
+  });
+  btns.appendChild(bo);
+  var bx = document.createElement("button");
+  bx.className = "ta-cancel";
+  bx.textContent = t("tabCancel", "Anuluj");
+  bx.addEventListener("click", function(){ pendingAssignTab = null; hideTabAssign(); });
+  btns.appendChild(bx);
+  p.appendChild(btns);
+  p.classList.remove("hidden");
+}
+function gpsButtonAction(){
+  activeTab = 0;
+  pendingAssignTab = null;
+  hideTabAssign();
+  saveTabsState();
+  renderTabs();
+  var st = (typeof bridgeState==="function") ? bridgeState() : null;
+  if(st && st.permission === "permanent"){ AndroidBridge.openAppSettings(); return; }
+  if(st && st.permission === "granted" && !st.locationEnabled){ AndroidBridge.openLocationSettings(); return; }
+  if(st && st.permission === "denied"){ AndroidBridge.requestLocationPermission(); return; }
+  useGps();
+}
+function onTabClick(i){
+  if(i===0){ gpsButtonAction(); return; }
+  var loc = townTabs[i];
+  if(!loc){ openTabAssign(i); return; }
+  pendingAssignTab = null;
+  hideTabAssign();
+  activeTab = i;
+  saveTabsState();
+  renderTabs();
+  saveLoc(loc);
+  loadWeather(loc.lat, loc.lon, loc.name);
+}
+function onTabLongPress(i){
+  if(i<1 || i>3 || !townTabs[i]) return;
+  var name = shortTabName(townTabs[i].name);
+  var ok = true;
+  try{ ok = confirm(tf("tabRemoveConfirm", "Usunąć „{name}” z zakładki?", {name:name})); }catch(e){}
+  if(ok) removeTab(i);
+}
+function renderTabs(){
+  var row = $("tabsRow");
+  if(!row) return;
+  row.textContent = "";
+  for(var i=0;i<4;i++){
+    (function(idx){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tab-btn" + (idx===0 ? " tab-gps" : (townTabs[idx] ? "" : " tab-empty")) + (activeTab===idx ? " tab-active" : "");
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", activeTab===idx ? "true" : "false");
+      b.textContent = idx===0 ? t("tabGps", "📍 Moja") : (townTabs[idx] ? shortTabName(townTabs[idx].name) : t("tabAdd", "+ Dodaj"));
+      if(idx>0 && townTabs[idx]) b.title = townTabs[idx].name;
+      var pressTimer = null, longPressed = false;
+      function startPress(){
+        if(idx===0 || !townTabs[idx]) return;
+        longPressed = false;
+        pressTimer = setTimeout(function(){
+          longPressed = true;
+          onTabLongPress(idx);
+        }, 550);
+      }
+      function cancelPress(){
+        if(pressTimer){ clearTimeout(pressTimer); pressTimer = null; }
+      }
+      b.addEventListener("touchstart", startPress, {passive:true});
+      b.addEventListener("touchend", cancelPress, {passive:true});
+      b.addEventListener("touchmove", cancelPress, {passive:true});
+      b.addEventListener("touchcancel", cancelPress, {passive:true});
+      b.addEventListener("mousedown", startPress);
+      b.addEventListener("mouseup", cancelPress);
+      b.addEventListener("mouseleave", cancelPress);
+      b.addEventListener("contextmenu", function(e){ if(idx>0 && townTabs[idx]) e.preventDefault(); });
+      b.addEventListener("click", function(){
+        if(longPressed){ longPressed = false; return; }
+        onTabClick(idx);
+      });
+      row.appendChild(b);
+    })(i);
+  }
+}
+loadTabsState();
+/* TABS-END */
+
+/* RANGE-BEGIN */
+// ---- Zakładki zakresu prognozy (1.18): Godziny / Dni / Tygodnie / Miesiące / Lata ----
+// Godziny = prognoza godzinowa 24 h, Dni = 14 dni, Tygodnie = prognoza do 16 dni
+// pogrupowana tygodniami + dalsze tygodnie orientacyjnie z klimatu.
+// Miesiące i Lata = ŚREDNIE KLIMATYCZNE z danych historycznych Open-Meteo
+// (archive-api.open-meteo.com, ostatnie 10 pełnych lat), jasno oznaczone jako
+// klimat, nie prognoza. Dane klimatyczne ładowane leniwie po kliknięciu zakładki
+// i cache'owane (pamięć + localStorage, klucz = współrzędne zaokrąglone do 0,01°).
+var RANGE_TABS = ["hours", "days", "weeks", "months", "years"];
+var RANGE_LABEL_KEYS = {hours:"rangeHours", days:"rangeDays", weeks:"rangeWeeks", months:"rangeMonths", years:"rangeYears"};
+var activeRange = "hours";
+try{
+  var savedRange = tabsStore().getItem("pogoda-range");
+  if(RANGE_TABS.indexOf(savedRange) >= 0) activeRange = savedRange;
+}catch(e){}
+var MONTH_NAMES = {
+  pl: ["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"],
+  en: ["January","February","March","April","May","June","July","August","September","October","November","December"],
+  uk: ["Січень","Лютий","Березень","Квітень","Травень","Червень","Липень","Серпень","Вересень","Жовтень","Листопад","Грудень"]
+};
+var MONTH_SHORT = {
+  pl: ["sty","lut","mar","kwi","maj","cze","lip","sie","wrz","paź","lis","gru"],
+  en: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+  uk: ["січ","лют","бер","квіт","трав","черв","лип","серп","вер","жовт","лист","груд"]
+};
+function rangeLang(){ return (typeof currentLang!=="undefined" && MONTH_NAMES[currentLang]) ? currentLang : "pl"; }
+function numOrNull(v){ if(v===null || v===undefined) return null; var n = Number(v); return isNaN(n) ? null : n; }
+function avgOrNull(sum, n){ return n > 0 ? sum / n : null; }
+
+// Agregacja danych historycznych (daily z archive API) do średnich miesięcznych
+// i rocznych. Dzień z opadami: precipitation_sum >= 1 mm; dzień ze śniegiem:
+// snowfall_sum > 0 cm. Średnie miesięczne opadów/dni dzielone przez liczbę lat.
+function aggregateClimate(daily){
+  var times = (daily && daily.time) || [];
+  var tMean = (daily && daily.temperature_2m_mean) || [];
+  var tMax = (daily && daily.temperature_2m_max) || [];
+  var tMin = (daily && daily.temperature_2m_min) || [];
+  var precip = (daily && daily.precipitation_sum) || [];
+  var snow = (daily && daily.snowfall_sum) || [];
+  var months = [], i, m;
+  for(m=0;m<12;m++) months.push({meanSum:0,meanN:0,maxSum:0,maxN:0,minSum:0,minN:0,
+    precipSum:0,precipDays:0,snowDays:0,years:{}});
+  var yearsMap = {};
+  for(i=0;i<times.length;i++){
+    var iso = String(times[i]||"");
+    var year = parseInt(iso.slice(0,4),10), mon = parseInt(iso.slice(5,7),10) - 1;
+    if(isNaN(year) || isNaN(mon) || mon<0 || mon>11) continue;
+    var mo = months[mon];
+    mo.years[year] = true;
+    var y = yearsMap[year] || (yearsMap[year] = {year:year,meanSum:0,meanN:0,
+      precipSum:0,precipDays:0,snowDays:0,absMax:null,absMin:null});
+    var vm = numOrNull(tMean[i]), vx = numOrNull(tMax[i]), vn = numOrNull(tMin[i]);
+    var vp = numOrNull(precip[i]), vs = numOrNull(snow[i]);
+    if(vm!==null){ mo.meanSum+=vm; mo.meanN++; y.meanSum+=vm; y.meanN++; }
+    if(vx!==null){ mo.maxSum+=vx; mo.maxN++; if(y.absMax===null || vx>y.absMax) y.absMax=vx; }
+    if(vn!==null){ mo.minSum+=vn; mo.minN++; if(y.absMin===null || vn<y.absMin) y.absMin=vn; }
+    if(vp!==null){ mo.precipSum+=vp; y.precipSum+=vp; if(vp>=1){ mo.precipDays++; y.precipDays++; } }
+    if(vs!==null && vs>0){ mo.snowDays++; y.snowDays++; }
+  }
+  var outMonths = months.map(function(mo){
+    var ny = Object.keys(mo.years).length || 1;
+    return {mean:avgOrNull(mo.meanSum,mo.meanN), avgMax:avgOrNull(mo.maxSum,mo.maxN),
+      avgMin:avgOrNull(mo.minSum,mo.minN), precip:mo.precipSum/ny,
+      precipDays:mo.precipDays/ny, snowDays:mo.snowDays/ny};
+  });
+  var outYears = Object.keys(yearsMap).map(function(k){
+    var y = yearsMap[k];
+    return {year:y.year, mean:avgOrNull(y.meanSum,y.meanN), precip:y.precipSum,
+      precipDays:y.precipDays, snowDays:y.snowDays, absMax:y.absMax, absMin:y.absMin};
+  }).sort(function(a,b){ return a.year-b.year; });
+  return {months:outMonths, years:outYears,
+    from: outYears.length ? outYears[0].year : null,
+    to: outYears.length ? outYears[outYears.length-1].year : null};
+}
+
+// Grupowanie prognozy dziennej (do 16 dni) w tygodnie po 7 dni od dziś.
+function groupForecastWeeks(daily){
+  var times = (daily && daily.time) || [];
+  var tMax = (daily && daily.temperature_2m_max) || [];
+  var tMin = (daily && daily.temperature_2m_min) || [];
+  var precip = (daily && daily.precipitation_sum) || [];
+  var prob = (daily && daily.precipitation_probability_max) || [];
+  var weeks = [];
+  for(var s=0; s<times.length; s+=7){
+    var w = {start:times[s], end:times[Math.min(s+6,times.length-1)], count:0,
+      min:null, max:null, precip:0, probMax:null};
+    for(var i=s; i<Math.min(s+7,times.length); i++){
+      w.count++;
+      var vx = numOrNull(tMax[i]), vn = numOrNull(tMin[i]);
+      var vp = numOrNull(precip[i]), vb = numOrNull(prob[i]);
+      if(vx!==null && (w.max===null || vx>w.max)) w.max = vx;
+      if(vn!==null && (w.min===null || vn<w.min)) w.min = vn;
+      if(vp!==null) w.precip += vp;
+      if(vb!==null && (w.probMax===null || vb>w.probMax)) w.probMax = vb;
+    }
+    weeks.push(w);
+  }
+  return weeks;
+}
+function addDaysIso(iso, n){
+  var d = new Date(String(iso).slice(0,10)+"T12:00:00");
+  d.setDate(d.getDate()+n);
+  var mm = ("0"+(d.getMonth()+1)).slice(-2), dd = ("0"+d.getDate()).slice(-2);
+  return d.getFullYear()+"-"+mm+"-"+dd;
+}
+// Orientacyjny tydzień z klimatu: średnie miesiąca, w którym tydzień się zaczyna.
+function climateWeekEstimate(months, startIso){
+  var mon = parseInt(String(startIso).slice(5,7),10) - 1;
+  var mo = (months && months[mon]) || {};
+  return {start:startIso, end:addDaysIso(startIso,6), count:7, climate:true,
+    mean:(mo.mean===undefined?null:mo.mean),
+    max:(mo.avgMax===undefined?null:mo.avgMax),
+    min:(mo.avgMin===undefined?null:mo.avgMin),
+    precip:(mo.precip===undefined||mo.precip===null)?null:mo.precip/4.33};
+}
+function climateYearsRange(now){
+  var y = (now || new Date()).getFullYear();
+  return {from:y-10, to:y-1};
+}
+function climateKey(lat, lon){ return Number(lat).toFixed(2)+","+Number(lon).toFixed(2); }
+
+var climateCache = {};    // klucz -> {at:ms, data:aggregateClimate(...)}
+var climatePending = {};  // klucz -> Promise
+var climateFailed = {};   // klucz -> true
+var CLIMATE_TTL = 30*24*3600*1000;
+function climateFromStore(key){
+  try{
+    var raw = tabsStore().getItem("pogoda-climate-v1");
+    if(!raw) return null;
+    var all = JSON.parse(raw);
+    var hit = all && all[key];
+    if(hit && hit.data && (Date.now()-hit.at) < CLIMATE_TTL) return hit;
+  }catch(e){}
+  return null;
+}
+function climateToStore(key, entry){
+  try{
+    var raw = tabsStore().getItem("pogoda-climate-v1");
+    var all = {};
+    try{ all = raw ? (JSON.parse(raw)||{}) : {}; }catch(e){ all = {}; }
+    all[key] = entry;
+    var keys = Object.keys(all);
+    while(keys.length > 4){ delete all[keys.shift()]; }
+    tabsStore().setItem("pogoda-climate-v1", JSON.stringify(all));
+  }catch(e){}
+}
+function loadClimate(lat, lon){
+  var key = climateKey(lat, lon);
+  var hit = climateCache[key];
+  if(hit && (Date.now()-hit.at) < CLIMATE_TTL) return Promise.resolve(hit.data);
+  var stored = climateFromStore(key);
+  if(stored){ climateCache[key] = stored; return Promise.resolve(stored.data); }
+  if(climatePending[key]) return climatePending[key];
+  var yrs = climateYearsRange(new Date());
+  var url = "https://archive-api.open-meteo.com/v1/archive?latitude="+lat+"&longitude="+lon
+    + "&start_date="+yrs.from+"-01-01&end_date="+yrs.to+"-12-31"
+    + "&daily=temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum"
+    + "&timezone=auto";
+  climateFailed[key] = false;
+  climatePending[key] = fetch(url)
+    .then(function(r){ if(!r.ok) throw new Error("http"); return r.json(); })
+    .then(function(j){
+      var data = aggregateClimate(j && j.daily);
+      var entry = {at:Date.now(), data:data};
+      climateCache[key] = entry;
+      climateToStore(key, entry);
+      delete climatePending[key];
+      return data;
+    })
+    .catch(function(err){
+      delete climatePending[key];
+      climateFailed[key] = true;
+      throw err;
+    });
+  return climatePending[key];
+}
+function cachedClimate(lat, lon){
+  var key = climateKey(lat, lon);
+  var hit = climateCache[key] || climateFromStore(key);
+  if(hit && (Date.now()-hit.at) < CLIMATE_TTL){ climateCache[key] = hit; return hit.data; }
+  return null;
+}
+
+function rangeDateLabel(iso){
+  var s = String(iso||"");
+  var day = parseInt(s.slice(8,10),10), mon = parseInt(s.slice(5,7),10) - 1;
+  if(isNaN(day) || isNaN(mon)) return s;
+  return day+" "+MONTH_SHORT[rangeLang()][mon];
+}
+function setRange(r){
+  if(RANGE_TABS.indexOf(r) < 0) return false;
+  activeRange = r;
+  try{ tabsStore().setItem("pogoda-range", r); }catch(e){}
+  renderRangeTabs();
+  renderRangePanel();
+  return true;
+}
+function renderRangeTabs(){
+  var row = $("rangeTabs");
+  if(!row) return;
+  row.textContent = "";
+  RANGE_TABS.forEach(function(r){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "range-btn" + (activeRange===r ? " range-active" : "");
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", activeRange===r ? "true" : "false");
+    b.textContent = t(RANGE_LABEL_KEYS[r], r);
+    b.addEventListener("click", function(){ setRange(r); });
+    row.appendChild(b);
+  });
+  RANGE_TABS.forEach(function(r){
+    var panel = $(r);
+    if(panel){ if(activeRange===r) panel.classList.remove("hidden"); else panel.classList.add("hidden"); }
+  });
+}
+function setRangeNote(text){
+  var n = $("rangeNote");
+  if(!n) return;
+  if(text){ n.textContent = text; n.classList.remove("hidden"); }
+  else { n.textContent = ""; n.classList.add("hidden"); }
+}
+function climateNoteText(data){
+  return tf("climateNote", "Średnie klimatyczne z lat {from}–{to} dla tej lokalizacji. To nie jest prognoza.",
+    {from:(data && data.from) || climateYearsRange(new Date()).from,
+     to:(data && data.to) || climateYearsRange(new Date()).to});
+}
+function renderWeeksPanel(){
+  var box = $("weeks");
+  if(!box || typeof lastWeatherData==="undefined" || !lastWeatherData) return;
+  var daily = (lastWeatherData.w && lastWeatherData.w.daily) || {};
+  var weeks = groupForecastWeeks(daily);
+  var html = "";
+  weeks.forEach(function(w){
+    html += '<div class="day agg"><div class="dn">'+rangeDateLabel(w.start)+" – "+rangeDateLabel(w.end)
+      + (w.count<7 ? " "+tf("weekPartial","({n} dni)",{n:w.count}) : "")
+      + '<span class="range-badge badge-forecast">'+t("badgeForecast","prognoza")+'</span></div>'
+      + '<div class="dd">'+tf("precipSumLabel","opady ~{v} mm",{v:fmt(w.precip,0)})
+      + (w.probMax!==null ? " • "+tf("precipProbMax","szansa opadów do {v}%",{v:fmt(w.probMax,0)}) : "")
+      + '</div><div class="dt">'+fmt(w.min,0)+"° / "+fmt(w.max,0)+"°</div></div>";
+  });
+  var lat = lastWeatherData.lat, lon = lastWeatherData.lon;
+  var clim = cachedClimate(lat, lon);
+  if(clim && weeks.length){
+    var nextStart = addDaysIso(weeks[weeks.length-1].end, 1);
+    for(var i=0;i<2;i++){
+      var cw = climateWeekEstimate(clim.months, addDaysIso(nextStart, i*7));
+      html += '<div class="day agg day-climate"><div class="dn">'+rangeDateLabel(cw.start)+" – "+rangeDateLabel(cw.end)
+        + '<span class="range-badge badge-climate">'+t("badgeClimate","klimat")+'</span></div>'
+        + '<div class="dd">'+tf("avgTempLabel","śr. {v}°",{v:fmt(cw.mean,0)})
+        + (cw.precip!==null ? " • "+tf("precipSumLabel","opady ~{v} mm",{v:fmt(cw.precip,0)}) : "")
+        + '</div><div class="dt">'+fmt(cw.min,0)+"° / "+fmt(cw.max,0)+"°</div></div>";
+    }
+  } else if(!climateFailed[climateKey(lat,lon)]){
+    html += '<div class="range-msg"><span class="spin"></span>'+t("climateLoading","Pobieram dane klimatyczne…")+"</div>";
+    loadClimate(lat, lon).then(function(){
+      if(activeRange==="weeks" && lastWeatherData && climateKey(lastWeatherData.lat,lastWeatherData.lon)===climateKey(lat,lon))
+        renderWeeksPanel();
+    }).catch(function(){
+      if(activeRange==="weeks" && lastWeatherData && climateKey(lastWeatherData.lat,lastWeatherData.lon)===climateKey(lat,lon))
+        renderWeeksPanel();
+    });
+  } else {
+    html += '<div class="range-msg err">'+t("climateError","Nie udało się pobrać danych klimatycznych. Sprawdź połączenie z internetem.")
+      + '<br><button type="button" id="climateRetryBtn">'+t("retryBtn","🔄 Spróbuj ponownie")+"</button></div>";
+  }
+  box.innerHTML = html;
+  var rb = $("climateRetryBtn");
+  if(rb) rb.addEventListener("click", function(){
+    climateFailed[climateKey(lat,lon)] = false;
+    renderWeeksPanel();
+  });
+}
+function renderMonthsPanel(data){
+  var box = $("months");
+  if(!box) return;
+  var names = MONTH_NAMES[rangeLang()];
+  var cur = new Date().getMonth();
+  var html = "";
+  data.months.forEach(function(mo, i){
+    html += '<div class="day agg'+(i===cur ? " day-current" : "")+'"><div class="dn">'+names[i]
+      + (i===cur ? '<span class="range-badge badge-now">'+t("badgeNow","teraz")+"</span>" : "")
+      + '</div><div class="dd">'+tf("avgMaxMin","śr. maks. {max}° • śr. min. {min}°",{max:fmt(mo.avgMax,0),min:fmt(mo.avgMin,0)})
+      + "<br>"+tf("precipAvgMonth","opady ~{v} mm/mies.",{v:fmt(mo.precip,0)})
+      + " • "+tf("precipDaysAvg","dni z opadami ~{v}",{v:fmt(mo.precipDays,0)})
+      + (mo.snowDays >= 0.5 ? " • "+tf("snowDaysAvg","dni ze śniegiem ~{v}",{v:fmt(mo.snowDays,0)}) : "")
+      + '</div><div class="dt">'+tf("avgTempLabel","śr. {v}°",{v:fmt(mo.mean,1)})+"</div></div>";
+  });
+  box.innerHTML = html;
+}
+function renderYearsPanel(data){
+  var box = $("years");
+  if(!box) return;
+  var html = "";
+  var n = data.years.length || 1;
+  var avg = {mean:0,precip:0,precipDays:0,snowDays:0};
+  data.years.forEach(function(y){
+    avg.mean += y.mean||0; avg.precip += y.precip||0;
+    avg.precipDays += y.precipDays||0; avg.snowDays += y.snowDays||0;
+  });
+  html += '<div class="day agg day-current"><div class="dn">'
+    + tf("yearsAvgLabel","Średnia {from}–{to}",{from:data.from,to:data.to})
+    + '</div><div class="dd">'+tf("precipAvgMonth","opady ~{v} mm/mies.",{v:fmt(avg.precip/n/12,0)})
+    + " • "+tf("precipDaysAvg","dni z opadami ~{v}",{v:fmt(avg.precipDays/n,0)})
+    + (avg.snowDays/n >= 0.5 ? " • "+tf("snowDaysAvg","dni ze śniegiem ~{v}",{v:fmt(avg.snowDays/n,0)}) : "")
+    + '</div><div class="dt">'+tf("avgTempLabel","śr. {v}°",{v:fmt(avg.mean/n,1)})+"</div></div>";
+  data.years.slice().reverse().forEach(function(y){
+    html += '<div class="day agg"><div class="dn">'+y.year+'</div><div class="dd">'
+      + tf("precipSumLabel","opady ~{v} mm",{v:fmt(y.precip,0)})
+      + " • "+tf("precipDaysAvg","dni z opadami ~{v}",{v:fmt(y.precipDays,0)})
+      + (y.snowDays >= 1 ? " • "+tf("snowDaysAvg","dni ze śniegiem ~{v}",{v:fmt(y.snowDays,0)}) : "")
+      + "<br>"+tf("absExtremes","rekordy: {min}° / {max}°",{min:fmt(y.absMin,0),max:fmt(y.absMax,0)})
+      + '</div><div class="dt">'+tf("avgTempLabel","śr. {v}°",{v:fmt(y.mean,1)})+"</div></div>";
+  });
+  box.innerHTML = html;
+}
+function renderClimatePanel(kind){
+  var box = $(kind);
+  if(!box || typeof lastWeatherData==="undefined" || !lastWeatherData) return;
+  var lat = lastWeatherData.lat, lon = lastWeatherData.lon;
+  var key = climateKey(lat, lon);
+  var data = cachedClimate(lat, lon);
+  if(data){
+    setRangeNote(climateNoteText(data));
+    if(kind==="months") renderMonthsPanel(data); else renderYearsPanel(data);
+    return;
+  }
+  setRangeNote(climateNoteText(null));
+  if(climateFailed[key]){
+    box.innerHTML = '<div class="range-msg err">'+t("climateError","Nie udało się pobrać danych klimatycznych. Sprawdź połączenie z internetem.")
+      + '<br><button type="button" id="climateRetryBtn">'+t("retryBtn","🔄 Spróbuj ponownie")+"</button></div>";
+    var rb = $("climateRetryBtn");
+    if(rb) rb.addEventListener("click", function(){
+      climateFailed[key] = false;
+      renderClimatePanel(kind);
+    });
+    return;
+  }
+  box.innerHTML = '<div class="range-msg"><span class="spin"></span>'+t("climateLoading","Pobieram dane klimatyczne…")+"</div>";
+  loadClimate(lat, lon).then(function(){
+    if(activeRange===kind && lastWeatherData && climateKey(lastWeatherData.lat,lastWeatherData.lon)===key)
+      renderClimatePanel(kind);
+  }).catch(function(){
+    if(activeRange===kind && lastWeatherData && climateKey(lastWeatherData.lat,lastWeatherData.lon)===key)
+      renderClimatePanel(kind);
+  });
+}
+function renderRangePanel(){
+  if(activeRange==="weeks"){
+    setRangeNote(t("weeksNote","Pierwsze tygodnie to prawdziwa prognoza (do 16 dni). Kolejne tygodnie to orientacyjne średnie klimatyczne — to nie jest prognoza."));
+    renderWeeksPanel();
+  } else if(activeRange==="months" || activeRange==="years"){
+    renderClimatePanel(activeRange);
+  } else {
+    setRangeNote("");
+  }
+}
+function renderRange(){
+  renderRangeTabs();
+  renderRangePanel();
+}
+/* RANGE-END */
+
+
+
 var gpsBusy = false;
 function isIosDevice(){
   try{
@@ -2339,10 +2974,6 @@ function hideGpsHelp(){
 }
 function refreshGpsHelpTexts(){
   if(lastGpsHelpKind) showGpsHelp(lastGpsHelpKind);
-}
-function updateGpsUi(){
-  var btn = $("btnGps");
-  if(btn) btn.textContent = t("myLocation");
 }
 function checkGpsPermissionState(){
   try{
@@ -2397,8 +3028,8 @@ function loadWeather(lat,lon,name){
   var url = "https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon
     + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
     + "&hourly=temperature_2m,precipitation_probability,weather_code,visibility"
-    + "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max"
-    + "&timezone=auto&forecast_days=7";
+    + "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max,precipitation_sum,snowfall_sum"
+    + "&timezone=auto&forecast_days=16";
   var airUrl = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+lat+"&longitude="+lon+"&current=european_aqi,pm2_5,pm10&timezone=auto";
   Promise.all([
     fetch(url).then(function(r){ if(!r.ok) throw new Error("http"); return r.json(); }),
@@ -2489,11 +3120,12 @@ function render(w, air, name, lat, lon, at){
 
   var dd = "";
   var dt = d0.time||[];
-  for(var k=0;k<dt.length;k++){
+  for(var k=0;k<Math.min(14,dt.length);k++){
     var wd = wmo(d0.weather_code?d0.weather_code[k]:null);
     dd += '<div class="day"><div class="dn">'+dayName(dt[k])+'</div><div>'+wd[1]+'</div><div class="dd">'+wd[0]+' • 💧'+fmt(d0.precipitation_probability_max?d0.precipitation_probability_max[k]:null)+'%</div><div class="dt">'+fmt(d0.temperature_2m_min?d0.temperature_2m_min[k]:null,0)+'° / '+fmt(d0.temperature_2m_max?d0.temperature_2m_max[k]:null,0)+'°</div></div>';
   }
   $("days").innerHTML = dd;
+  if(typeof renderRange==="function") renderRange();
 
   // Efekt pogodowy w tle całej aplikacji (kod WMO + dzień/noc)
   var isDay = c.is_day;
@@ -2543,9 +3175,16 @@ function searchTown(){
         b.textContent = "📍 " + label;
         b.addEventListener("click", function(){
           var shortLabel = r.name + (r.admin1?", "+r.admin1:"");
-          saveLoc({lat:r.latitude,lon:r.longitude,name:shortLabel});
           hideGpsHelp();
           box.textContent = "";
+          if(pendingAssignTab!==null && pendingAssignTab>=1 && pendingAssignTab<=3){
+            assignTab(pendingAssignTab, {lat:r.latitude,lon:r.longitude,name:shortLabel});
+            return;
+          }
+          activeTab = -1;
+          saveTabsState();
+          renderTabs();
+          saveLoc({lat:r.latitude,lon:r.longitude,name:shortLabel});
           loadWeather(r.latitude,r.longitude,shortLabel);
         });
         box.appendChild(b);
@@ -2560,13 +3199,12 @@ function searchTown(){
     });
 }
 
-$("btnGps").addEventListener("click", useGps);
 $("btnGpsRetry").addEventListener("click", useGps);
 $("btnGpsSearch").addEventListener("click", function(){ var q=$("q"); if(q){ q.focus(); q.scrollIntoView({behavior:"smooth",block:"center"}); } });
 $("btnSearch").addEventListener("click", searchTown);
 $("q").addEventListener("keydown", function(e){ if(e.key==="Enter") searchTown(); });
 /* REFRESH-BEGIN */
-// ---- Odświeżanie: przycisk „Odśwież” i gest przeciągnięcia w dół (pull-to-refresh) ----
+// ---- Odświeżanie: tylko gest przeciągnięcia w dół (pull-to-refresh) ----
 function rt(key, pl){ return (typeof t==="function") ? t(key, pl) : pl; }
 // Odświeżenie pobiera pogodę od nowa.
 function refreshAll(){
@@ -2621,8 +3259,6 @@ function endPull(allowRefresh){
 }
 document.addEventListener("touchend", function(){ endPull(true); }, {passive:true});
 document.addEventListener("touchcancel", function(){ endPull(false); }, {passive:true});
-$("btnRefreshTop").addEventListener("click", refreshAll);
-$("btnRefresh").addEventListener("click", refreshAll);
 /* REFRESH-END */
 
 // Start webowy: pokaż ostatnią znaną lokalizację, jeśli jest. GPS uruchamia
@@ -2705,12 +3341,16 @@ try{
   registerServiceWorker();
   setInterval(refreshSunArc, 60000);
   setInterval(refreshAstroTiles, 60000);
-  updateGpsUi();
   checkGpsPermissionState();
 } finally {
   markAppReady();
 }
-if(currentLoc){
+renderTabs();
+renderRangeTabs();
+if(activeTab>0 && townTabs[activeTab]){
+  saveLoc(townTabs[activeTab]);
+  loadWeather(townTabs[activeTab].lat,townTabs[activeTab].lon,townTabs[activeTab].name);
+} else if(currentLoc){
   loadWeather(currentLoc.lat,currentLoc.lon,currentLoc.name);
 } else {
   statusT("gpsPrompt","info");
