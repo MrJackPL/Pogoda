@@ -304,6 +304,9 @@
   .next-hour{background:#23233d;border:1px solid #34345a;border-radius:16px;padding:10px 6px;text-align:center}
   .next-hour .h{color:#a6a6bf;font-size:13px}
   .next-hour .ic{font-size:22px;line-height:1.3}
+  .wx-ic{vertical-align:-4px;display:inline-block!important;width:26px!important;height:26px!important}
+  .tile-ic{width:15px!important;height:15px!important;vertical-align:-2px}
+  .big .desc .wx-ic{vertical-align:-6px;margin-right:4px}
   .next-hour .t{font-size:19px;font-weight:800}
   .next-hour .p{color:#93c5fd;font-size:13px}
   .forecast7-row{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #34345a}
@@ -329,6 +332,18 @@
   .compass-wind{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
   .compass-dir{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
   .t-compass .lab,.t-air .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* 1.19.4: animacja pojawiania się wykresu */
+  .chart-modal-box{animation:chartModalIn .35s ease both}
+  @keyframes chartModalIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+  #chartModalChart .ch-line{stroke-dasharray:100;stroke-dashoffset:100;animation:chartDraw .8s ease forwards}
+  @keyframes chartDraw{to{stroke-dashoffset:0}}
+  #chartModalChart .ch-bar{transform-origin:50% 100%;transform-box:fill-box;animation:chartBar .7s ease both}
+  @keyframes chartBar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  #chartModalChart .ch-area{animation:chartFade .8s ease both}
+  @keyframes chartFade{from{opacity:0}to{opacity:.25}}
+  #chartModalChart .ch-dot{transform-origin:center;transform-box:fill-box;animation:chartDot .45s ease both}
+  @keyframes chartDot{from{transform:scale(0)}to{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -367,7 +382,7 @@
 <div class="decor-layer" id="headDecor"></div>
 <div class="head-row">
 <div class="head-title">
-<h1 data-i18n="appTitle">🌦️ Pogoda</h1>
+<h1 data-i18n="appTitle">Pogoda</h1>
 <div class="sub" data-i18n="appSubtitle">Dokładna pogoda dla miejsca, w którym jesteś</div>
 </div>
 <div class="brand"><img src="icon-192.png" alt="Pogoda"><span>Pogoda</span></div>
@@ -450,22 +465,22 @@
 <section class="download-card" id="downloadSection">
   <h2 data-i18n="downloadTitle">📱 Aplikacja na Androida</h2>
   <p data-i18n="downloadText">Na iPhonie używaj tej strony jako aplikacji webowej. Na Androida możesz pobrać aplikację Pogoda jako plik APK.</p>
-  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/1959472148547938/b3q83m94esf6sp74o9xk50v9/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
+  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/4783012338643689/cob0s7s79cmbijqe0agmj3ip/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
   <div class="download-panel hidden" id="downloadPanel">
     <b data-i18n="downloadPanelTitle">Pobierz aplikację w 2 krokach:</b>
     <div data-i18n="downloadPanelSteps">1. Kliknij „Kopiuj link”. 2. Otwórz nową kartę przeglądarki, wklej link w pasek adresu i zatwierdź — pobieranie wystartuje od razu.</div>
     <div class="copy-row">
-      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/1959472148547938/b3q83m94esf6sp74o9xk50v9/Pogoda.apk" aria-label="Link do pobrania aplikacji">
+      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/4783012338643689/cob0s7s79cmbijqe0agmj3ip/Pogoda.apk" aria-label="Link do pobrania aplikacji">
       <button type="button" id="btnCopyDownload" data-i18n="copyDownloadBtn">📋 Kopiuj link</button>
     </div>
     <div class="copy-status" id="copyDownloadStatus"></div>
-    <a class="direct-link" href="https://muse.ai/files/707885629064323/1959472148547938/b3q83m94esf6sp74o9xk50v9/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
+    <a class="direct-link" href="https://muse.ai/files/707885629064323/4783012338643689/cob0s7s79cmbijqe0agmj3ip/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
   </div>
 </section>
 
 <footer>
   <span data-i18n="copyright">© 2026 Jacek Świerczek. Wszystkie prawa zastrzeżone. Właściciel aplikacji: Jacek Świerczek.</span><br>
-  <span id="versionLine">Wersja aplikacji: 1.19.3</span><br>
+  <span id="versionLine">Wersja aplikacji: 1.19.4</span><br>
   <span data-i18n="dataAttribution">Dane pogodowe: Open-Meteo (open-meteo.com)</span>
   <div class="footer-links"><a href="https://mrjackpl.github.io/PogodaWeb/" target="_blank" rel="noopener" data-i18n="appPageLink">🌐 Nasza strona www</a></div>
 </footer>
@@ -497,16 +512,16 @@ var safeStorage = (function(){
   };
 })();
 var WMO = {
-  0:["Bezchmurnie","☀️"],1:["Przeważnie bezchmurnie","🌤️"],2:["Częściowe zachmurzenie","⛅"],3:["Pochmurno","☁️"],
-  45:["Mgła","🌫️"],48:["Mgła osadzająca szadź","🌫️"],
-  51:["Mżawka słaba","🌦️"],53:["Mżawka umiarkowana","🌦️"],55:["Mżawka gęsta","🌦️"],
-  56:["Marznąca mżawka słaba","🌦️"],57:["Marznąca mżawka gęsta","🌦️"],
-  61:["Deszcz słaby","🌧️"],63:["Deszcz umiarkowany","🌧️"],65:["Deszcz silny","🌧️"],
-  66:["Marznący deszcz słaby","🌧️"],67:["Marznący deszcz silny","🌧️"],
-  71:["Śnieg słaby","🌨️"],73:["Śnieg umiarkowany","🌨️"],75:["Śnieg silny","❄️"],77:["Ziarna śnieżne","🌨️"],
-  80:["Przelotny deszcz słaby","🌦️"],81:["Przelotny deszcz umiarkowany","🌦️"],82:["Przelotny deszcz silny","⛈️"],
-  85:["Przelotny śnieg słaby","🌨️"],86:["Przelotny śnieg silny","🌨️"],
-  95:["Burza","⛈️"],96:["Burza z gradem","⛈️"],99:["Burza z silnym gradem","⛈️"]
+  0:["Bezchmurnie",""],1:["Przeważnie bezchmurnie",""],2:["Częściowe zachmurzenie",""],3:["Pochmurno",""],
+  45:["Mgła",""],48:["Mgła osadzająca szadź",""],
+  51:["Mżawka słaba",""],53:["Mżawka umiarkowana",""],55:["Mżawka gęsta",""],
+  56:["Marznąca mżawka słaba",""],57:["Marznąca mżawka gęsta",""],
+  61:["Deszcz słaby",""],63:["Deszcz umiarkowany",""],65:["Deszcz silny",""],
+  66:["Marznący deszcz słaby",""],67:["Marznący deszcz silny",""],
+  71:["Śnieg słaby",""],73:["Śnieg umiarkowany",""],75:["Śnieg silny",""],77:["Ziarna śnieżne",""],
+  80:["Przelotny deszcz słaby",""],81:["Przelotny deszcz umiarkowany",""],82:["Przelotny deszcz silny",""],
+  85:["Przelotny śnieg słaby",""],86:["Przelotny śnieg silny",""],
+  95:["Burza",""],96:["Burza z gradem",""],99:["Burza z silnym gradem",""]
 };
 var WMO_EN = {
   0:"Clear sky",1:"Mainly clear",2:"Partly cloudy",3:"Overcast",
@@ -532,13 +547,28 @@ var WMO_UK = {
   85:"Слабкий короткочасний сніг",86:"Сильний короткочасний сніг",
   95:"Гроза",96:"Гроза з градом",99:"Гроза із сильним градом"
 };
+function weatherIcon(c,size){
+  var s=size||26, col="#ffb020";
+  var cloud='<path d="M7 18h10.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.4 12 3.5 3.5 0 0 0 7 18z"/>';
+  var sun='<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19"/>';
+  var body;
+  if(c===0) body=sun;
+  else if(c===1||c===2) body='<circle cx="8" cy="8" r="3"/><path d="M8 2.8v1.7M2.8 8h1.7M4.3 4.3l1.2 1.2M11.7 4.3l-1.2 1.2"/><path d="M10 20h7.5a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 8.6 14 3 3 0 0 0 10 20z"/>';
+  else if(c===45||c===48) body=cloud+'<path d="M6 21h12M8 23.5h8"/>';
+  else if([51,53,55,56,57].indexOf(c)>=0) body=cloud+'<path d="M8.5 21h.01M12 21h.01M15.5 21h.01" stroke-width="2.6"/>';
+  else if([61,63,65,66,67,80,81,82].indexOf(c)>=0) body=cloud+'<path d="M8.5 20.5l-1 2.5M12.5 20.5l-1 2.5M16.5 20.5l-1 2.5"/>';
+  else if([71,73,75,77,85,86].indexOf(c)>=0) body=cloud+'<path d="M8.5 20v3M7.2 20.8l2.6 1.4M9.8 20.8l-2.6 1.4M15.5 20v3M14.2 20.8l2.6 1.4M16.8 20.8l-2.6 1.4"/>';
+  else if([95,96,99].indexOf(c)>=0) body=cloud+'<path d="M12.5 18.5L10 22h2.2l-1 2.5 3.8-4.2h-2.4l1.4-1.8z"/>';
+  else body=cloud;
+  return '<svg class="wx-ic" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="'+col+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+body+'</svg>';
+}
 function wmo(c){
   var w = WMO[c];
-  if(!w) return [(typeof t==="function" ? t("unknownWeather") : "Nieznana pogoda"),"🌡️"];
+  if(!w) return [(typeof t==="function" ? t("unknownWeather") : "Nieznana pogoda"),weatherIcon(null)];
   var lg = (typeof currentLang!=="undefined") ? currentLang : "pl";
-  if(lg==="en") return [WMO_EN[c]||w[0], w[1]];
-  if(lg==="uk") return [WMO_UK[c]||w[0], w[1]];
-  return [w[0], w[1]];
+  if(lg==="en") return [WMO_EN[c]||w[0], weatherIcon(c)];
+  if(lg==="uk") return [WMO_UK[c]||w[0], weatherIcon(c)];
+  return [w[0], weatherIcon(c)];
 }
 function $(id){ return document.getElementById(id); }
 function fmt(n,d){
@@ -554,7 +584,7 @@ function dewPoint(t,rh){ var a=17.27,b=237.7; var al=(a*t/(b+t))+Math.log(rh/100
 // uruchomieniu angielski, gdy język systemu zaczyna się od „en”.
 var I18N = {
   pl: {
-    appTitle: "🌦️ Pogoda",
+    appTitle: "Pogoda",
     docTitle: "Pogoda",
     appSubtitle: "Dokładna pogoda dla miejsca, w którym jesteś",
     close: "Zamknij",
@@ -622,9 +652,9 @@ var I18N = {
     pressureHigh: "wysokie",
     wind: "💨 Wiatr",
     gusts: "porywy ",
-    precip: "🌧️ Opady",
+    precip: "Opady",
     precipChance: "szansa dziś: ",
-    cloudCover: "☁️ Zachmurzenie",
+    cloudCover: "Zachmurzenie",
     dayWord: "dzień",
     nightWord: "noc",
     visibility: "👁️ Widoczność",
@@ -632,7 +662,7 @@ var I18N = {
     visGood: "dobra",
     visModerate: "umiarkowana",
     visPoor: "słaba",
-    uvTitle: "☀️ UV (maks. dziś)",
+    uvTitle: "UV (maks. dziś)",
     uvLow: "niski",
     uvModerate: "umiarkowany",
     uvHigh: "wysoki",
@@ -654,10 +684,10 @@ var I18N = {
     sourceOpenMeteo: "źródło: Open-Meteo",
     elevationTitle: "⛰️ Wysokość",
     elevationDet: "n.p.m.",
-    cloudBaseTitle: "☁️ Wysokość chmur",
+    cloudBaseTitle: "Wysokość chmur",
     cloudBaseClear: "bezchmurnie",
     cloudBaseDet: "podstawa chmur",
-    sunDistTitle: "☀️ Słońce",
+    sunDistTitle: "Słońce",
     sunAbove: "nad horyzontem",
     sunBelow: "pod horyzontem",
     sunFromEarth: "od Ziemi",
@@ -703,7 +733,7 @@ var I18N = {
     absExtremes: "rekordy: {min}° / {max}°"
   },
   en: {
-    appTitle: "🌦️ Weather",
+    appTitle: "Weather",
     docTitle: "Weather",
     appSubtitle: "Accurate weather for where you are",
     close: "Close",
@@ -771,9 +801,9 @@ var I18N = {
     pressureHigh: "high",
     wind: "💨 Wind",
     gusts: "gusts ",
-    precip: "🌧️ Precipitation",
+    precip: "Precipitation",
     precipChance: "chance today: ",
-    cloudCover: "☁️ Cloud cover",
+    cloudCover: "Cloud cover",
     dayWord: "day",
     nightWord: "night",
     visibility: "👁️ Visibility",
@@ -781,7 +811,7 @@ var I18N = {
     visGood: "good",
     visModerate: "moderate",
     visPoor: "poor",
-    uvTitle: "☀️ UV (max today)",
+    uvTitle: "UV (max today)",
     uvLow: "low",
     uvModerate: "moderate",
     uvHigh: "high",
@@ -803,10 +833,10 @@ var I18N = {
     sourceOpenMeteo: "source: Open-Meteo",
     elevationTitle: "⛰️ Elevation",
     elevationDet: "above sea level",
-    cloudBaseTitle: "☁️ Cloud base",
+    cloudBaseTitle: "Cloud base",
     cloudBaseClear: "clear sky",
     cloudBaseDet: "cloud base",
-    sunDistTitle: "☀️ Sun",
+    sunDistTitle: "Sun",
     sunAbove: "above the horizon",
     sunBelow: "below the horizon",
     sunFromEarth: "from Earth",
@@ -852,7 +882,7 @@ var I18N = {
     absExtremes: "records: {min}° / {max}°"
   },
   uk: {
-    appTitle: "🌦️ Погода",
+    appTitle: "Погода",
     docTitle: "Погода",
     appSubtitle: "Точна погода для місця, де ви перебуваєте",
     close: "Закрити",
@@ -920,9 +950,9 @@ var I18N = {
     pressureHigh: "високий",
     wind: "💨 Вітер",
     gusts: "пориви ",
-    precip: "🌧️ Опади",
+    precip: "Опади",
     precipChance: "ймовірність сьогодні: ",
-    cloudCover: "☁️ Хмарність",
+    cloudCover: "Хмарність",
     dayWord: "день",
     nightWord: "ніч",
     visibility: "👁️ Видимість",
@@ -930,7 +960,7 @@ var I18N = {
     visGood: "добра",
     visModerate: "помірна",
     visPoor: "слабка",
-    uvTitle: "☀️ УФ (макс. сьогодні)",
+    uvTitle: "УФ (макс. сьогодні)",
     uvLow: "низький",
     uvModerate: "помірний",
     uvHigh: "високий",
@@ -952,10 +982,10 @@ var I18N = {
     sourceOpenMeteo: "джерело: Open-Meteo",
     elevationTitle: "⛰️ Висота",
     elevationDet: "над рівнем моря",
-    cloudBaseTitle: "☁️ Висота хмар",
+    cloudBaseTitle: "Висота хмар",
     cloudBaseClear: "безхмарно",
     cloudBaseDet: "основа хмар",
-    sunDistTitle: "☀️ Сонце",
+    sunDistTitle: "Сонце",
     sunAbove: "над горизонтом",
     sunBelow: "під горизонтом",
     sunFromEarth: "від Землі",
@@ -1037,7 +1067,7 @@ function applyStaticI18n(){
   for(i=0;i<nodes.length;i++){ el=nodes[i]; key=el.getAttribute("data-i18n-ph"); if(key) el.setAttribute("placeholder", t(key)); }
   try{ nodes = document.querySelectorAll("[data-i18n-aria]"); }catch(e){ nodes = []; }
   for(i=0;i<nodes.length;i++){ el=nodes[i]; key=el.getAttribute("data-i18n-aria"); if(key) el.setAttribute("aria-label", t(key)); }
-  var vl = $("versionLine"); if(vl) vl.textContent = t("appVersion")+" 1.19.3";
+  var vl = $("versionLine"); if(vl) vl.textContent = t("appVersion")+" 1.19.4";
 }
 function updateLangButtons(){
   var pl = $("btnLangPl"), en = $("btnLangEn"), ua = $("btnLangUa");
@@ -1113,8 +1143,29 @@ function showStatus(html,cls,makeFn){
 function statusT(key, cls){ var mk=function(){ return t(key); }; showStatus(mk(), cls||"info", mk); }
 function statusLoading(key){ var mk=function(){ return '<span class="spin"></span>'+t(key); }; showStatus(mk(), "info", mk); }
 /* TILEANIM-BEGIN */
-function tileInner(lab,val,det,anim){ return '<div class="lab">'+lab+'</div><div class="val">'+val+'</div><div class="det">'+(det||"")+"</div>"+(anim?'<div class="tile-anim">'+anim+"</div>":""); }
-function tile(id,cls,lab,val,det,anim){ return '<div class="tile '+cls+'" data-tile-id="'+id+'">'+tileInner(lab,val,det,anim)+"</div>"; }
+function tileIcon(id){
+  var p={
+    feels:'<path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0z"/><circle cx="12" cy="17.5" r="1.6"/>',
+    humidity:'<path d="M12 3.5c3 4 6 7.2 6 10.3a6 6 0 1 1-12 0C6 10.7 9 7.5 12 3.5z"/>',
+    pressure:'<path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.4"/>',
+    wind:'<path d="M3 8h10a2.5 2.5 0 1 0-2.4-3.2M2 12.5h14a2.5 2.5 0 1 1-2.4 3.2M3 17h7"/>',
+    precip:'<path d="M7 15h10.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.4 9 3.5 3.5 0 0 0 7 15z"/><path d="M8.5 18l-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"/>',
+    cloud:'<path d="M7 18h10.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.4 12 3.5 3.5 0 0 0 7 18z"/>',
+    visibility:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+    uv:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19"/>',
+    sun:'<circle cx="12" cy="12" r="9"/><path d="M12 3l2 5-2-1.6L10 8zM12 21l-2-5 2 1.6 2-1.6z"/>',
+    air:'<path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19c2-5 5-8 10-10"/>',
+    location:'<path d="M12 21s-6.5-5.4-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.4"/>',
+    sunarc:'<path d="M4 18a8 8 0 0 1 16 0"/><path d="M2.5 21h19M12 6V3.5M5.5 9L4 7.5M18.5 9L20 7.5"/>',
+    elevation:'<path d="M3 19l6-11 4 6 3-4 5 9z"/>',
+    cloudbase:'<path d="M7 14h10.5a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.4 8 3.5 3.5 0 0 0 7 14z"/><path d="M5 19h14M8 22h8"/>',
+    sundist:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19"/>',
+    moon:'<path d="M20 15.5A8.5 8.5 0 1 1 8.5 4a7 7 0 0 0 11.5 11.5z"/>'};
+  return '<svg class="wx-ic tile-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(p[id]||p.cloud)+'</svg> ';
+}
+function stripLabEmoji(lab){ return String(lab||"").replace(/^[\s\u2600-\u27BF\uFE0F\uD83C-\uD83E][\uDC00-\uDFFF\uFE0F]*\s*/,""); }
+function tileInner(lab,val,det,anim,id){ return '<div class="lab">'+(id?tileIcon(id):"")+stripLabEmoji(lab)+'</div><div class="val">'+val+'</div><div class="det">'+(det||"")+"</div>"+(anim?'<div class="tile-anim">'+anim+"</div>":""); }
+function tile(id,cls,lab,val,det,anim){ return '<div class="tile '+cls+'" data-tile-id="'+id+'">'+tileInner(lab,val,det,anim,id)+"</div>"; }
 // Animacje kafelków „Szczegółów” (1.16): delikatne wizualizacje oparte o dane
 // w dolnej części kafelka. Czyste funkcje skalowania + budowniczowie SVG
 // (testowane w node). Ruch wyłącza prefers-reduced-motion (CSS), zostają
@@ -1405,11 +1456,11 @@ function animMoon(ageDays){
 function sunDistTileInner(lat, lon, date, lang, txt){
   var pos = sunPosition(lat, lon, date);
   var det = (pos.altDeg>=0 ? txt.above : txt.below) + " • " + formatSunDistance(earthSunDistanceKm(date), lang) + " " + txt.fromEarth;
-  return tileInner(txt.title, Math.round(pos.altDeg)+"°", det, animSunDist(pos.altDeg, pos.hourAngleDeg));
+  return tileInner(txt.title, Math.round(pos.altDeg)+"°", det, animSunDist(pos.altDeg, pos.hourAngleDeg),"sundist");
 }
 function moonTileInner(date, lang, title){
   var p = moonPhase(date);
-  return tileInner(title, Math.round(p.illumination*100)+"%", moonPhaseName(p.phaseIndex, lang), animMoon(p.ageDays));
+  return tileInner(title, Math.round(p.illumination*100)+"%", moonPhaseName(p.phaseIndex, lang), animMoon(p.ageDays),"moon");
 }
 /* TILEANIM-END */
 
@@ -1508,9 +1559,9 @@ function sunArcTileInner(sunrise, sunset, nextSunrise, now){
   var countdown = st.phase==="day"
     ? stxt("untilSunset","do zachodu ")+formatDurationShort(st.minutesToSunset)
     : stxt("untilSunrise","do wschodu ")+formatDurationShort(st.minutesToSunrise);
-  return '<div class="lab">'+stxt("sunArcTitle","🌅 Wschód i zachód")+'</div>'
+  return '<div class="lab">'+tileIcon("sunarc")+stripLabEmoji(stxt("sunArcTitle","Wschód i zachód"))+'</div>'
     + sunArcSvg(st)
-    + '<div class="det">🌅 '+sunHM(sunrise)+' • 🌇 '+sunHM(sunset)+'</div>'
+    + '<div class="det">'+tileIcon("sunarc")+sunHM(sunrise)+' • '+sunHM(sunset)+'</div>'
     + '<div class="det">'+stxt("dayLength","dzień ")+formatDurationShort(st.dayLengthMin)+' • '+countdown+'</div>';
 }
 function sunArcTileHtml(sunrise, sunset, nextSunrise, now){
@@ -1636,10 +1687,10 @@ function compassTileInner(windDeg){
   // wysokość) — długie nazwy pośrednie nie wychodzą poza kafelek
   // i nie przesuwają siatki przy zmianie kierunku.
   var needsBtn = (typeof compassNeedsPermission==="function" && compassNeedsPermission());
-  return '<div class="lab">'+stxt("compassTitle","🧭 Kompas")+'</div>'
+  return '<div class="lab">'+tileIcon("sun")+stripLabEmoji(stxt("compassTitle","Kompas"))+'</div>'
     + '<div class="compass-wrap">'+compassSvg(lang, windDeg)
     + '<div class="compass-read"><div class="compass-deg" id="compassDeg">—°</div>'
-    + (windTxt ? '<div class="compass-wind">💨 '+windTxt+'</div>' : "")
+    + (windTxt ? '<div class="compass-wind">'+windTxt+'</div>' : "")
     + '</div></div>'
     + '<div class="compass-dir" id="compassDir">'+(needsBtn ? stxt("compassTapEnable","Dotknij „Włącz kompas” i zezwól na orientację urządzenia") : stxt("compassStarting","Uruchamiam kompas…"))+'</div>'
     + (needsBtn ? '<button type="button" class="compass-enable" id="btnCompassEnable">'+stxt("compassEnableBtn","🧭 Włącz kompas")+'</button>' : "")
@@ -3183,7 +3234,7 @@ function render(w, air, name, lat, lon, at){
   var desc = wmo(c.weather_code);
   $("place").textContent = displayLocName(name);
   $("bigTemp").textContent = fmt(c.temperature_2m,1)+"°C";
-  $("bigDesc").textContent = desc[1]+" "+desc[0];
+  $("bigDesc").innerHTML = desc[1]+" "+desc[0];
   var now = lastWeatherData.at;
   $("upd").textContent = t("updatedAt")+now.toLocaleTimeString(currentLang==="en"?"en-GB":(currentLang==="uk"?"uk-UA":"pl-PL"),{hour:"2-digit",minute:"2-digit"})+" • "+fmt(lat,3)+", "+fmt(lon,3);
 
@@ -3483,22 +3534,22 @@ if(activeTab>0 && townTabs[activeTab]){
 /* 1.19 wykresy kafelek */
 var selectedChartTile = null;
 var CHART_DEFS = {
-  feels:{key:"apparent_temperature",unit:"°C",color:"#f9a8d4",labelKey:"feelsLike"},
-  humidity:{key:"relative_humidity_2m",unit:"%",color:"#5eead4",labelKey:"humidity"},
-  pressure:{key:"pressure_msl",unit:"hPa",color:"#fda4af",labelKey:"pressure"},
-  wind:{key:"wind_speed_10m",unit:"km/h",color:"#c4b5fd",labelKey:"wind",key2:"wind_gusts_10m"},
-  precip:{key:"precipitation",unit:"mm",color:"#93c5fd",labelKey:"precip",bars:true},
-  cloud:{key:"cloud_cover",unit:"%",color:"#c4b5fd",labelKey:"cloudCover"},
-  visibility:{key:"visibility",unit:"km",color:"#93c5fd",labelKey:"visibility",scale:0.001},
-  uv:{key:"uv_index",unit:"",color:"#fcd34d",labelKey:"uvTitle"},
-  air:{airKey:"european_aqi",unit:"AQI",color:"#86efac",labelKey:"airQuality"},
-  sun:{key:"wind_direction_10m",unit:"°",color:"#fcd34d",labelKey:"compassTitle"},
-  cloudbase:{key:"cloud_cover",unit:"%",color:"#c4b5fd",labelKey:"cloudBaseTitle"},
-  elevation:{key:"temperature_2m",unit:"°C",color:"#86efac",labelKey:"elevationTitle"},
-  location:{key:"temperature_2m",unit:"°C",color:"#5eead4",labelKey:"locSourceTitle"},
-  sunarc:{key:"uv_index",unit:"",color:"#fcd34d",labelKey:"uvTitle"},
-  sundist:{key:"temperature_2m",unit:"°C",color:"#fcd34d",labelKey:"temperature"},
-  moon:{key:"cloud_cover",unit:"%",color:"#c4b5fd",labelKey:"moonTitle"}
+  feels:{key:"apparent_temperature",unit:"°C",color:"#f9a8d4",type:"area",labelKey:"feelsLike"},
+  humidity:{key:"relative_humidity_2m",unit:"%",color:"#5eead4",type:"area",labelKey:"humidity"},
+  pressure:{key:"pressure_msl",unit:"hPa",color:"#fda4af",type:"line",labelKey:"pressure"},
+  wind:{key:"wind_speed_10m",unit:"km/h",color:"#c4b5fd",type:"area",labelKey:"wind",key2:"wind_gusts_10m"},
+  precip:{key:"precipitation",unit:"mm",color:"#93c5fd",type:"bars",labelKey:"precip",bars:true},
+  cloud:{key:"cloud_cover",unit:"%",color:"#c4b5fd",type:"step",labelKey:"cloudCover"},
+  visibility:{key:"visibility",unit:"km",color:"#93c5fd",type:"dots",labelKey:"visibility",scale:0.001},
+  uv:{key:"uv_index",unit:"",color:"#fcd34d",type:"bars",labelKey:"uvTitle"},
+  air:{airKey:"european_aqi",unit:"AQI",color:"#86efac",type:"bars",labelKey:"airQuality"},
+  sun:{key:"wind_direction_10m",unit:"°",color:"#fcd34d",type:"dots",labelKey:"compassTitle"},
+  cloudbase:{key:"cloud_cover",unit:"%",color:"#c4b5fd",type:"step",labelKey:"cloudBaseTitle"},
+  elevation:{key:"temperature_2m",unit:"°C",color:"#86efac",type:"area",labelKey:"elevationTitle"},
+  location:{key:"temperature_2m",unit:"°C",color:"#5eead4",type:"area",labelKey:"locSourceTitle"},
+  sunarc:{key:"uv_index",unit:"",color:"#fcd34d",type:"bars",labelKey:"uvTitle"},
+  sundist:{key:"temperature_2m",unit:"°C",color:"#fcd34d",type:"line",labelKey:"temperature"},
+  moon:{key:"cloud_cover",unit:"%",color:"#c4b5fd",type:"step",labelKey:"moonTitle"}
 };
 function chartTexts(){
   if(currentLang==="en") return {next24:"Next 24 hours",sub:"Bars — precipitation (mm), line — temperature (°C)",tap:"Tap a tile to see its chart; tap again to return.",noData:"No chart data"};
@@ -3512,7 +3563,7 @@ function chartSeries(){
   for(var i=0;i<times.length;i++){ if(new Date(times[i]).getTime()>=nowMs-3600000){start=i;break;} }
   return {w:w,h:h,times:times.slice(start,start+24),start:start,air:(lastWeatherData.air&&lastWeatherData.air.hourly)||{}};
 }
-function svgChart(times,vals,unit,color,bars,vals2){
+function svgChart(times,vals,unit,color,bars,vals2,type){
   var W=640,H=240,L=44,R=12,T=14,B=30,iw=W-L-R,ih=H-T-B;
   var clean=vals.filter(function(v){return v!==null&&v!==undefined&&!isNaN(v);});
   if(vals2) clean=clean.concat(vals2.filter(function(v){return v!==null&&v!==undefined&&!isNaN(v);}));
@@ -3525,9 +3576,19 @@ function svgChart(times,vals,unit,color,bars,vals2){
   function Y(v){return T+ih*(1-(v-mn)/(mx-mn));}
   var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="chart">';
   [0,.5,1].forEach(function(f){var y=T+ih*f,v=mx-(mx-mn)*f;s+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#34345a"/><text x="2" y="'+(y+4)+'" fill="#a6a6bf" font-size="12">'+fmt(v,Math.abs(v)<10?1:0)+'</text>';});
-  if(bars){var bw=Math.max(4,iw/vals.length*0.55);vals.forEach(function(v,i){if(v==null)return;var y=Y(Math.max(v,0));s+='<rect x="'+(X(i)-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+(T+ih-y)+'" rx="3" fill="#60a5fa"/>';});}
-  function line(arr,col,dash){var pts=[];arr.forEach(function(v,i){if(v!==null&&v!==undefined&&!isNaN(v))pts.push(X(i).toFixed(1)+","+Y(v).toFixed(1));});return pts.length?'<polyline fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round" '+(dash?'stroke-dasharray="6 5"':'')+' points="'+pts.join(" ")+'"/>':"";}
-  if(!bars||vals2) s+=line(vals,color,false);
+  if(bars||type==="bars"){var bw=Math.max(4,iw/vals.length*0.55);vals.forEach(function(v,i){if(v==null)return;var y=Y(Math.max(v,0));s+='<rect class="ch-bar" style="animation-delay:'+(i*25)+'ms" x="'+(X(i)-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+(T+ih-y)+'" rx="3" fill="'+color+'" opacity="0.85"/>';});}
+  function line(arr,col,dash){var pts=[];arr.forEach(function(v,i){if(v!==null&&v!==undefined&&!isNaN(v))pts.push(X(i).toFixed(1)+","+Y(v).toFixed(1));});return pts.length?'<polyline class="ch-line" pathLength="100" fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round" points="'+pts.join(" ")+'"/>':"";}
+  if(type==="area"){
+    var pts=[];vals.forEach(function(v,i){if(v!==null&&v!==undefined&&!isNaN(v))pts.push([X(i),Y(v)]);});
+    if(pts.length){s+='<path class="ch-area" d="M'+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" L")+' L'+pts[pts.length-1][0].toFixed(1)+","+(T+ih)+' L'+pts[0][0].toFixed(1)+","+(T+ih)+' Z" fill="'+color+'" opacity="0.25"/>';
+    s+=line(vals,color,false);}
+  } else if(type==="step"){
+    var sp=[];vals.forEach(function(v,i){if(v!==null&&v!==undefined&&!isNaN(v)){if(sp.length)sp.push(X(i).toFixed(1)+","+sp[sp.length-1].split(",")[1]);sp.push(X(i).toFixed(1)+","+Y(v).toFixed(1));}});
+    if(sp.length)s+='<polyline class="ch-line" pathLength="100" fill="none" stroke="'+color+'" stroke-width="3" stroke-linejoin="round" points="'+sp.join(" ")+'"/>';
+  } else if(type==="dots"){
+    s+=line(vals,color,false);
+    vals.forEach(function(v,i){if(v!==null&&v!==undefined&&!isNaN(v))s+='<circle class="ch-dot" style="animation-delay:'+(i*30)+'ms" cx="'+X(i).toFixed(1)+'" cy="'+Y(v).toFixed(1)+'" r="4" fill="'+color+'"/>';});
+  } else if(!bars||vals2) s+=line(vals,color,false);
   if(vals2) s+=line(vals2,"#f9a8d4",true);
   times.forEach(function(tm,i){if(i%4===0||i===times.length-1)s+='<text x="'+X(i)+'" y="'+(H-6)+'" fill="#a6a6bf" font-size="12" text-anchor="middle">'+timeHM(tm)+'</text>';});
   s+='</svg>';
@@ -3594,18 +3655,20 @@ function renderTileChart(){
   if(modal){
     $("chartModalTitle").textContent=lab+" — 24 h";
     $("chartModalTitle").style.color=d.color;
-    $("chartModalSub").textContent=(cur!==undefined?fmt(cur,1)+" "+d.unit:"");
-    $("chartModalChart").innerHTML=svgChart(cs.times,vals,d.unit,d.color,!!d.bars,vals2)||tx.noData;
-    $("chartModalClose").textContent=currentLang==="uk"?"Закрити":(currentLang==="en"?"Close":"Zamknij");
+    (function(){var el=$("chartModalSub"); if(cur===undefined){el.textContent="";return;}
+      var t0=null; function step(ts){ if(!t0)t0=ts; var p=Math.min(1,(ts-t0)/700);
+        el.textContent=fmt(cur*p,1)+" "+d.unit; if(p<1 && !modal.classList.contains("hidden")) requestAnimationFrame(step); }
+      requestAnimationFrame(step); })();
+    $("chartModalChart").innerHTML=svgChart(cs.times,vals,d.unit,d.color,!!d.bars,vals2,d.type)||tx.noData;
     modal.classList.remove("hidden");
   }
 }
 (function(){
   var grid=$("tiles"); if(!grid) return;
-  var down=null, lastTapAt=0;
+  var down=null, lastTapAt=0, lastTapId=null;
   function openChart(id){
     if(!id) return;
-    lastTapAt=Date.now();
+    lastTapAt=Date.now(); lastTapId=id;
     selectedChartTile=(selectedChartTile===id)?null:id;
     renderTileChart();
   }
@@ -3623,19 +3686,29 @@ function renderTileChart(){
   });
   grid.addEventListener("pointercancel",function(){ down=null; });
   // Zapasowo dotyk/klik, gdyby WebView nie wysłał pointerup (bez podwójnego przełączenia).
+  grid.addEventListener("touchend",function(e){
+    if(!down) return;
+    var t=e.changedTouches&&e.changedTouches[0]; if(!t) return;
+    var dx=Math.abs(t.clientX-down.x), dy=Math.abs(t.clientY-down.y), id=down.id;
+    if(dx>10||dy>10) return;
+    if(Date.now()-lastTapAt<1500 && lastTapId===id) return;
+    openChart(id);
+  },{passive:true});
   grid.addEventListener("click",function(e){
-    if(Date.now()-lastTapAt<600) return;
     var el=tileElFromTarget(e.target); if(!el) return;
-    openChart(el.getAttribute("data-tile-id"));
+    var id=el.getAttribute("data-tile-id");
+    if(Date.now()-lastTapAt<1500 && lastTapId===id) return;
+    openChart(id);
   });
 })();
 
 document.addEventListener("DOMContentLoaded",function(){
   var modal=$("chartModal"); if(!modal) return;
   function closeChart(){ selectedChartTile=null; modal.classList.add("hidden"); renderTileChart(); }
-  $("chartModalClose").addEventListener("click",closeChart);
   $("chartModalX").addEventListener("click",closeChart);
-  modal.addEventListener("click",function(e){ if(e.target===modal) closeChart(); });
+  var downOnBackdrop=false;
+  modal.addEventListener("pointerdown",function(e){ downOnBackdrop=(e.target===modal); });
+  modal.addEventListener("click",function(e){ if(e.target===modal && downOnBackdrop) closeChart(); downOnBackdrop=false; });
 });
 </script>
 
@@ -3645,7 +3718,6 @@ document.addEventListener("DOMContentLoaded",function(){
     <h2 id="chartModalTitle"></h2>
     <div class="chart-sub" id="chartModalSub"></div>
     <div id="chartModalChart"></div>
-    <button type="button" class="chart-close" id="chartModalClose">Zamknij</button>
   </div>
 </div>
 </body>
