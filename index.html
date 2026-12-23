@@ -288,6 +288,9 @@
   .chart-modal-box h2{margin:0 0 4px;font-size:20px}
   .chart-modal-box svg{width:100%;height:auto;display:block}
   .chart-close{display:block;width:100%;border:0;border-radius:999px;padding:12px;margin-top:12px;font-size:16px;font-weight:800;background:#a78bfa;color:#17122b;cursor:pointer}
+
+  .chart-modal-box{position:relative}
+  .chart-x{position:absolute;top:8px;right:8px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#f2f2f8;font-size:19px;font-weight:800;cursor:pointer;line-height:1}
 </style>
 </head>
 <body>
@@ -405,16 +408,16 @@
 <section class="download-card" id="downloadSection">
   <h2 data-i18n="downloadTitle">📱 Aplikacja na Androida</h2>
   <p data-i18n="downloadText">Na iPhonie używaj tej strony jako aplikacji webowej. Na Androida możesz pobrać aplikację Pogoda jako plik APK.</p>
-  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/1526040049711654/eswpw4oqvvgxuc497oh6g6bi/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
+  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/1494229576188036/km9xzcr1jgo7x2r34grf8uaf/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
   <div class="download-panel hidden" id="downloadPanel">
     <b data-i18n="downloadPanelTitle">Pobierz aplikację w 2 krokach:</b>
     <div data-i18n="downloadPanelSteps">1. Kliknij „Kopiuj link”. 2. Otwórz nową kartę przeglądarki, wklej link w pasek adresu i zatwierdź — pobieranie wystartuje od razu.</div>
     <div class="copy-row">
-      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/1526040049711654/eswpw4oqvvgxuc497oh6g6bi/Pogoda.apk" aria-label="Link do pobrania aplikacji">
+      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/1494229576188036/km9xzcr1jgo7x2r34grf8uaf/Pogoda.apk" aria-label="Link do pobrania aplikacji">
       <button type="button" id="btnCopyDownload" data-i18n="copyDownloadBtn">📋 Kopiuj link</button>
     </div>
     <div class="copy-status" id="copyDownloadStatus"></div>
-    <a class="direct-link" href="https://muse.ai/files/707885629064323/1526040049711654/eswpw4oqvvgxuc497oh6g6bi/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
+    <a class="direct-link" href="https://muse.ai/files/707885629064323/1494229576188036/km9xzcr1jgo7x2r34grf8uaf/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
   </div>
 </section>
 
@@ -3534,12 +3537,14 @@ function renderTileChart(){
   var modal=$("chartModal"); if(!modal) return;
   function closeChart(){ selectedChartTile=null; modal.classList.add("hidden"); renderTileChart(); }
   $("chartModalClose").addEventListener("click",closeChart);
+  $("chartModalX").addEventListener("click",closeChart);
   modal.addEventListener("click",function(e){ if(e.target===modal) closeChart(); });
 })();
 </script>
 
 <div id="chartModal" class="chart-modal hidden" role="dialog" aria-modal="true">
   <div class="chart-modal-box">
+    <button type="button" class="chart-x" id="chartModalX" aria-label="Zamknij">✕</button>
     <h2 id="chartModalTitle"></h2>
     <div class="chart-sub" id="chartModalSub"></div>
     <div id="chartModalChart"></div>
