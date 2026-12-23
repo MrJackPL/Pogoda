@@ -443,35 +443,28 @@
   </section>
   <div id="dataUpdated" class="data-updated hidden"></div>
 
-  <div class="range-tabs" id="rangeTabs" role="tablist"></div>
-  <div id="rangeNote" class="range-note hidden"></div>
-  <div class="hours" id="hours"></div>
-  <div id="days" class="hidden"></div>
-  <div id="weeks" class="hidden"></div>
-  <div id="months" class="hidden"></div>
-  <div id="years" class="hidden"></div>
 
 </div>
 
 <section class="download-card" id="downloadSection">
   <h2 data-i18n="downloadTitle">📱 Aplikacja na Androida</h2>
   <p data-i18n="downloadText">Na iPhonie używaj tej strony jako aplikacji webowej. Na Androida możesz pobrać aplikację Pogoda jako plik APK.</p>
-  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/1783022986757613/uiq80wletn1yby5rbtm7e0ug/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
+  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/1438268371712258/haocydb4u4fuv8eblxzghttk/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
   <div class="download-panel hidden" id="downloadPanel">
     <b data-i18n="downloadPanelTitle">Pobierz aplikację w 2 krokach:</b>
     <div data-i18n="downloadPanelSteps">1. Kliknij „Kopiuj link”. 2. Otwórz nową kartę przeglądarki, wklej link w pasek adresu i zatwierdź — pobieranie wystartuje od razu.</div>
     <div class="copy-row">
-      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/1783022986757613/uiq80wletn1yby5rbtm7e0ug/Pogoda.apk" aria-label="Link do pobrania aplikacji">
+      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/1438268371712258/haocydb4u4fuv8eblxzghttk/Pogoda.apk" aria-label="Link do pobrania aplikacji">
       <button type="button" id="btnCopyDownload" data-i18n="copyDownloadBtn">📋 Kopiuj link</button>
     </div>
     <div class="copy-status" id="copyDownloadStatus"></div>
-    <a class="direct-link" href="https://muse.ai/files/707885629064323/1783022986757613/uiq80wletn1yby5rbtm7e0ug/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
+    <a class="direct-link" href="https://muse.ai/files/707885629064323/1438268371712258/haocydb4u4fuv8eblxzghttk/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
   </div>
 </section>
 
 <footer>
   <span data-i18n="copyright">© 2026 Jacek Świerczek. Wszystkie prawa zastrzeżone. Właściciel aplikacji: Jacek Świerczek.</span><br>
-  <span id="versionLine">Wersja aplikacji: 1.19.2</span><br>
+  <span id="versionLine">Wersja aplikacji: 1.19.3</span><br>
   <span data-i18n="dataAttribution">Dane pogodowe: Open-Meteo (open-meteo.com)</span>
   <div class="footer-links"><a href="https://mrjackpl.github.io/PogodaWeb/" target="_blank" rel="noopener" data-i18n="appPageLink">🌐 Nasza strona www</a></div>
 </footer>
@@ -3245,7 +3238,7 @@ function render(w, air, name, lat, lon, at){
   for(var j=startIdx;j<Math.min(startIdx+24,times.length);j++){
     hh += '<div class="hour"><div class="h">'+timeHM(times[j])+'</div><div>'+wmo(codes[j])[1]+'</div><div class="t">'+fmt(temps[j],0)+'°</div><div class="p">💧'+fmt(probs[j])+'%</div></div>';
   }
-  $("hours").innerHTML = hh || "<div>"+t("noHourlyData")+"</div>";
+  if($("hours")) $("hours").innerHTML = hh || "<div>"+t("noHourlyData")+"</div>";
 
   var dd = "";
   var dt = d0.time||[];
@@ -3253,7 +3246,7 @@ function render(w, air, name, lat, lon, at){
     var wd = wmo(d0.weather_code?d0.weather_code[k]:null);
     dd += '<div class="day"><div class="dn">'+dayName(dt[k])+'</div><div>'+wd[1]+'</div><div class="dd">'+wd[0]+' • 💧'+fmt(d0.precipitation_probability_max?d0.precipitation_probability_max[k]:null)+'%</div><div class="dt">'+fmt(d0.temperature_2m_min?d0.temperature_2m_min[k]:null,0)+'° / '+fmt(d0.temperature_2m_max?d0.temperature_2m_max[k]:null,0)+'°</div></div>';
   }
-  $("days").innerHTML = dd;
+  if($("days")) $("days").innerHTML = dd;
   if(typeof renderRange==="function") renderRange();
 
   // Efekt pogodowy w tle całej aplikacji (kod WMO + dzień/noc)
