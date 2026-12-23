@@ -449,16 +449,16 @@
 <section class="download-card" id="downloadSection">
   <h2 data-i18n="downloadTitle">📱 Aplikacja na Androida</h2>
   <p data-i18n="downloadText">Na iPhonie używaj tej strony jako aplikacji webowej. Na Androida możesz pobrać aplikację Pogoda jako plik APK.</p>
-  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/1438268371712258/haocydb4u4fuv8eblxzghttk/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
+  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/1166272802700835/q6pcrol7h5a71tuwe9cd51kn/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
   <div class="download-panel hidden" id="downloadPanel">
     <b data-i18n="downloadPanelTitle">Pobierz aplikację w 2 krokach:</b>
     <div data-i18n="downloadPanelSteps">1. Kliknij „Kopiuj link”. 2. Otwórz nową kartę przeglądarki, wklej link w pasek adresu i zatwierdź — pobieranie wystartuje od razu.</div>
     <div class="copy-row">
-      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/1438268371712258/haocydb4u4fuv8eblxzghttk/Pogoda.apk" aria-label="Link do pobrania aplikacji">
+      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/1166272802700835/q6pcrol7h5a71tuwe9cd51kn/Pogoda.apk" aria-label="Link do pobrania aplikacji">
       <button type="button" id="btnCopyDownload" data-i18n="copyDownloadBtn">📋 Kopiuj link</button>
     </div>
     <div class="copy-status" id="copyDownloadStatus"></div>
-    <a class="direct-link" href="https://muse.ai/files/707885629064323/1438268371712258/haocydb4u4fuv8eblxzghttk/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
+    <a class="direct-link" href="https://muse.ai/files/707885629064323/1166272802700835/q6pcrol7h5a71tuwe9cd51kn/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
   </div>
 </section>
 
@@ -3601,21 +3601,35 @@ function renderTileChart(){
 }
 (function(){
   var grid=$("tiles"); if(!grid) return;
-  var down=null;
-  grid.addEventListener("pointerdown",function(e){down={x:e.clientX,y:e.clientY,t:Date.now()};});
-  grid.addEventListener("pointerup",function(e){
-    if(!down) return;
-    var dt=Date.now()-down.t, dx=Math.abs(e.clientX-down.x), dy=Math.abs(e.clientY-down.y); down=null;
-    if(dx>10||dy>10) return;
-    var el=tileElFromTarget(e.target); if(!el) return;
-    var id=el.getAttribute("data-tile-id");
+  var down=null, lastTapAt=0;
+  function openChart(id){
+    if(!id) return;
+    lastTapAt=Date.now();
     selectedChartTile=(selectedChartTile===id)?null:id;
     renderTileChart();
-
+  }
+  // Id kafelki zapisujemy przy pointerdown: przeciąganie robi setPointerCapture
+  // na siatce, więc pointerup ma target = siatka, nie kafelka (telefon/WebView).
+  grid.addEventListener("pointerdown",function(e){
+    var el=tileElFromTarget(e.target);
+    down={x:e.clientX,y:e.clientY,t:Date.now(),id:el?el.getAttribute("data-tile-id"):null};
+  });
+  grid.addEventListener("pointerup",function(e){
+    if(!down) return;
+    var dx=Math.abs(e.clientX-down.x), dy=Math.abs(e.clientY-down.y), id=down.id; down=null;
+    if(dx>10||dy>10) return;
+    openChart(id);
+  });
+  grid.addEventListener("pointercancel",function(){ down=null; });
+  // Zapasowo dotyk/klik, gdyby WebView nie wysłał pointerup (bez podwójnego przełączenia).
+  grid.addEventListener("click",function(e){
+    if(Date.now()-lastTapAt<600) return;
+    var el=tileElFromTarget(e.target); if(!el) return;
+    openChart(el.getAttribute("data-tile-id"));
   });
 })();
 
-(function(){
+document.addEventListener("DOMContentLoaded",function(){
   var modal=$("chartModal"); if(!modal) return;
   function closeChart(){ selectedChartTile=null; modal.classList.add("hidden"); renderTileChart(); }
   $("chartModalClose").addEventListener("click",closeChart);
