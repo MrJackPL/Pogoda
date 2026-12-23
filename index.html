@@ -408,22 +408,22 @@
 <section class="download-card" id="downloadSection">
   <h2 data-i18n="downloadTitle">📱 Aplikacja na Androida</h2>
   <p data-i18n="downloadText">Na iPhonie używaj tej strony jako aplikacji webowej. Na Androida możesz pobrać aplikację Pogoda jako plik APK.</p>
-  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/1494229576188036/km9xzcr1jgo7x2r34grf8uaf/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
+  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/30144323678587038/dy2dbrn1t6v60qs76fihfeiw/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
   <div class="download-panel hidden" id="downloadPanel">
     <b data-i18n="downloadPanelTitle">Pobierz aplikację w 2 krokach:</b>
     <div data-i18n="downloadPanelSteps">1. Kliknij „Kopiuj link”. 2. Otwórz nową kartę przeglądarki, wklej link w pasek adresu i zatwierdź — pobieranie wystartuje od razu.</div>
     <div class="copy-row">
-      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/1494229576188036/km9xzcr1jgo7x2r34grf8uaf/Pogoda.apk" aria-label="Link do pobrania aplikacji">
+      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/30144323678587038/dy2dbrn1t6v60qs76fihfeiw/Pogoda.apk" aria-label="Link do pobrania aplikacji">
       <button type="button" id="btnCopyDownload" data-i18n="copyDownloadBtn">📋 Kopiuj link</button>
     </div>
     <div class="copy-status" id="copyDownloadStatus"></div>
-    <a class="direct-link" href="https://muse.ai/files/707885629064323/1494229576188036/km9xzcr1jgo7x2r34grf8uaf/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
+    <a class="direct-link" href="https://muse.ai/files/707885629064323/30144323678587038/dy2dbrn1t6v60qs76fihfeiw/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
   </div>
 </section>
 
 <footer>
   <span data-i18n="copyright">© 2026 Jacek Świerczek. Wszystkie prawa zastrzeżone. Właściciel aplikacji: Jacek Świerczek.</span><br>
-  <span id="versionLine">Wersja aplikacji: 1.19</span><br>
+  <span id="versionLine">Wersja aplikacji: 1.19.1</span><br>
   <span data-i18n="dataAttribution">Dane pogodowe: Open-Meteo (open-meteo.com)</span>
   <div class="footer-links"><a href="https://mrjackpl.github.io/PogodaWeb/" target="_blank" rel="noopener" data-i18n="appPageLink">🌐 Nasza strona www</a></div>
 </footer>
@@ -995,7 +995,7 @@ function applyStaticI18n(){
   for(i=0;i<nodes.length;i++){ el=nodes[i]; key=el.getAttribute("data-i18n-ph"); if(key) el.setAttribute("placeholder", t(key)); }
   try{ nodes = document.querySelectorAll("[data-i18n-aria]"); }catch(e){ nodes = []; }
   for(i=0;i<nodes.length;i++){ el=nodes[i]; key=el.getAttribute("data-i18n-aria"); if(key) el.setAttribute("aria-label", t(key)); }
-  var vl = $("versionLine"); if(vl) vl.textContent = t("appVersion")+" 1.19";
+  var vl = $("versionLine"); if(vl) vl.textContent = t("appVersion")+" 1.19.1";
 }
 function updateLangButtons(){
   var pl = $("btnLangPl"), en = $("btnLangEn"), ua = $("btnLangUa");
