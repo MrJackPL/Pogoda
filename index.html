@@ -248,6 +248,46 @@
   .chart-sub{color:#a6a6bf;font-size:13px;margin-bottom:8px}
   .chart-card svg{width:100%;height:auto;display:block}
   .day{background:#1b1b31;border:1px solid #34345a;border-radius:16px}
+
+  /* 1.19 final: poprawki Jacka 2026-12-23 — niskie szerokie kafelki, zwężona góra, kompaktowy hero, logo */
+  body{padding-top:10px}
+  .head-row{justify-content:space-between;align-items:center}
+  .brand{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:800;letter-spacing:.2px;color:#f2f2f8}
+  .brand img{width:34px;height:34px;border-radius:9px;display:block}
+  .lang-switch{margin-top:0}
+  .holiday-banner{padding:7px 12px 4px;border-radius:16px;margin-top:8px}
+  .hb-title{display:inline;font-size:15px}
+  .hb-date{display:inline;font-size:12px;margin-left:6px}
+  .hb-count{font-size:13.5px;margin-top:1px}
+  .hb-dot{width:22px;height:14px}
+  .search-card{margin:8px 0 6px}
+  .row input{padding:9px 16px;min-height:42px}
+  .row button{padding:9px 16px;min-height:42px}
+  .tabs-row{margin:6px 0}
+  .tab-btn{min-height:38px;padding:7px 4px;border-radius:999px}
+  .btn{padding:11px 16px;font-size:15.5px;margin:6px 0}
+  .big{padding:14px 16px 12px;text-align:left}
+  .big .place{font-size:17px}
+  .big .temp{font-size:56px;line-height:1.02}
+  .big .desc{font-size:16.5px;font-weight:700}
+  .big .upd{font-size:12.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tile{padding:12px 14px 11px;min-height:0}
+  .tile .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tile .val{font-size:24px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tile .det{min-height:0;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tile-anim{display:none!important}
+  .sunarc{display:none!important}
+  .compass-svg{width:42px;height:42px;flex:0 0 42px}
+  .compass-deg{font-size:20px}
+  .compass-dir{min-height:0;max-height:none;-webkit-line-clamp:1}
+  .compass-note{display:none}
+
+  .chart-modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,8,20,.72)}
+  .chart-modal.hidden{display:none}
+  .chart-modal-box{background:#1b1b31;border:1px solid #34345a;border-radius:20px;padding:16px;width:100%;max-width:560px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  .chart-modal-box h2{margin:0 0 4px;font-size:20px}
+  .chart-modal-box svg{width:100%;height:auto;display:block}
+  .chart-close{display:block;width:100%;border:0;border-radius:999px;padding:12px;margin-top:12px;font-size:16px;font-weight:800;background:#a78bfa;color:#17122b;cursor:pointer}
 </style>
 </head>
 <body>
@@ -289,6 +329,7 @@
 <h1 data-i18n="appTitle">🌦️ Pogoda</h1>
 <div class="sub" data-i18n="appSubtitle">Dokładna pogoda dla miejsca, w którym jesteś</div>
 </div>
+<div class="brand"><img src="icon-192.png" alt="Pogoda"><span>Pogoda</span></div>
 <div class="lang-switch" role="group" aria-label="Język / Language / Мова">
 <button type="button" class="lang-btn" id="btnLangPl">PL</button>
 <button type="button" class="lang-btn" id="btnLangEn">EN</button>
@@ -364,16 +405,16 @@
 <section class="download-card" id="downloadSection">
   <h2 data-i18n="downloadTitle">📱 Aplikacja na Androida</h2>
   <p data-i18n="downloadText">Na iPhonie używaj tej strony jako aplikacji webowej. Na Androida możesz pobrać aplikację Pogoda jako plik APK.</p>
-  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/2098766220804366/zz1c6mjiatub0bn0h9ro0cxz/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
+  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/1526040049711654/eswpw4oqvvgxuc497oh6g6bi/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
   <div class="download-panel hidden" id="downloadPanel">
     <b data-i18n="downloadPanelTitle">Pobierz aplikację w 2 krokach:</b>
     <div data-i18n="downloadPanelSteps">1. Kliknij „Kopiuj link”. 2. Otwórz nową kartę przeglądarki, wklej link w pasek adresu i zatwierdź — pobieranie wystartuje od razu.</div>
     <div class="copy-row">
-      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/2098766220804366/zz1c6mjiatub0bn0h9ro0cxz/Pogoda.apk" aria-label="Link do pobrania aplikacji">
+      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/1526040049711654/eswpw4oqvvgxuc497oh6g6bi/Pogoda.apk" aria-label="Link do pobrania aplikacji">
       <button type="button" id="btnCopyDownload" data-i18n="copyDownloadBtn">📋 Kopiuj link</button>
     </div>
     <div class="copy-status" id="copyDownloadStatus"></div>
-    <a class="direct-link" href="https://muse.ai/files/707885629064323/2098766220804366/zz1c6mjiatub0bn0h9ro0cxz/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
+    <a class="direct-link" href="https://muse.ai/files/707885629064323/1526040049711654/eswpw4oqvvgxuc497oh6g6bi/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
   </div>
 </section>
 
@@ -3452,22 +3493,26 @@ function renderTileChart(){
   var cs=chartSeries(); if(!cs) return;
   var tx=chartTexts(), title=$("tileChartTitle"), sub=$("tileChartSub"), box=$("tileChart");
   document.querySelectorAll(".tile").forEach(function(el){el.classList.toggle("chart-selected",el.getAttribute("data-tile-id")===selectedChartTile);});
-  if(!selectedChartTile||!CHART_DEFS[selectedChartTile]){
-    title.textContent=tx.next24; sub.textContent=tx.sub+" · "+tx.tap;
-    var temps=(cs.h.temperature_2m||[]).slice(cs.start,cs.start+24);
-    var prec=(cs.h.precipitation||[]).slice(cs.start,cs.start+24);
-    box.innerHTML=svgChart(cs.times,prec,"mm","#fbbf24",true,temps)||tx.noData;
-    return;
-  }
+  title.textContent=tx.next24; sub.textContent=tx.sub+" · "+tx.tap;
+  var temps=(cs.h.temperature_2m||[]).slice(cs.start,cs.start+24);
+  var prec=(cs.h.precipitation||[]).slice(cs.start,cs.start+24);
+  box.innerHTML=svgChart(cs.times,prec,"mm","#fbbf24",true,temps)||tx.noData;
+  var modal=$("chartModal");
+  if(!selectedChartTile||!CHART_DEFS[selectedChartTile]){ if(modal) modal.classList.add("hidden"); return; }
   var d=CHART_DEFS[selectedChartTile];
   var raw=d.airKey?(cs.air[d.airKey]||[]):(cs.h[d.key]||[]);
   var vals=raw.slice(cs.start,cs.start+24).map(function(v){return v==null?null:v*(d.scale||1);});
   var vals2=d.key2?(cs.h[d.key2]||[]).slice(cs.start,cs.start+24):null;
   var lab=t(d.labelKey); if(!lab||lab===d.labelKey) lab=selectedChartTile;
-  title.textContent=lab+" — 24 h";
   var cur=vals.filter(function(v){return v!==null;})[0];
-  sub.textContent=(cur!==undefined?fmt(cur,1)+" "+d.unit+" · ":"")+tx.tap;
-  box.innerHTML=svgChart(cs.times,vals,d.unit,d.color,!!d.bars,vals2)||tx.noData;
+  if(modal){
+    $("chartModalTitle").textContent=lab+" — 24 h";
+    $("chartModalTitle").style.color=d.color;
+    $("chartModalSub").textContent=(cur!==undefined?fmt(cur,1)+" "+d.unit:"");
+    $("chartModalChart").innerHTML=svgChart(cs.times,vals,d.unit,d.color,!!d.bars,vals2)||tx.noData;
+    $("chartModalClose").textContent=currentLang==="uk"?"Закрити":(currentLang==="en"?"Close":"Zamknij");
+    modal.classList.remove("hidden");
+  }
 }
 (function(){
   var grid=$("tiles"); if(!grid) return;
@@ -3481,9 +3526,25 @@ function renderTileChart(){
     var id=el.getAttribute("data-tile-id");
     selectedChartTile=(selectedChartTile===id)?null:id;
     renderTileChart();
-    var card=$("tileChartCard"); if(card&&selectedChartTile) card.scrollIntoView({behavior:"smooth",block:"nearest"});
+
   });
 })();
+
+(function(){
+  var modal=$("chartModal"); if(!modal) return;
+  function closeChart(){ selectedChartTile=null; modal.classList.add("hidden"); renderTileChart(); }
+  $("chartModalClose").addEventListener("click",closeChart);
+  modal.addEventListener("click",function(e){ if(e.target===modal) closeChart(); });
+})();
 </script>
+
+<div id="chartModal" class="chart-modal hidden" role="dialog" aria-modal="true">
+  <div class="chart-modal-box">
+    <h2 id="chartModalTitle"></h2>
+    <div class="chart-sub" id="chartModalSub"></div>
+    <div id="chartModalChart"></div>
+    <button type="button" class="chart-close" id="chartModalClose">Zamknij</button>
+  </div>
+</div>
 </body>
 </html>
