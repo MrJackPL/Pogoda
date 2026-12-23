@@ -216,6 +216,38 @@
   .download-panel .direct-link{display:inline-block;margin-top:8px;color:#81d4fa;font-size:14px}
   .footer-links{margin-top:8px}
   .footer-links a{color:#81d4fa}
+
+  /* 1.19: stary styl Pogody (prototyp 2026-12-10) + wykresy kafelek */
+  body{background:#101020!important;color:#f2f2f8}
+  #bgGradient{background-image:linear-gradient(180deg,#101020,#14142b 45%,#1b1b31 75%,#101020)!important}
+  .head-title h1,.head-title .sub{display:none}
+  .head-row{justify-content:flex-end}
+  .search-card{background:transparent;border:0;padding:0;box-shadow:none}
+  .row input{border-radius:999px;background:#1b1b31;border:1px solid #34345a;color:#f2f2f8;padding:12px 18px}
+  .row button{border-radius:999px;background:#23233d;color:#f2f2f8;border:1px solid #34345a;padding:12px 18px}
+  .btn{border-radius:999px;background:#a78bfa;color:#17122b}
+  .big{border-radius:20px;background:linear-gradient(135deg,rgba(167,139,250,.30),rgba(244,114,182,.20),rgba(251,191,36,.16));border:1px solid rgba(167,139,250,.55);padding:20px}
+  .big .temp{font-size:64px;font-weight:800;letter-spacing:-1px}
+  .big .place{color:#c9c9de}.big .upd{color:#a6a6bf}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .tile{border-radius:20px;padding:14px;background:rgba(196,181,253,.12);border:1px solid rgba(196,181,253,.38);cursor:pointer}
+  .tile .lab{text-transform:uppercase;font-size:12px;letter-spacing:.4px;color:#c4b5fd;font-weight:800}
+  .tile .val{font-size:24px;font-weight:800;color:#f2f2f8}
+  .tile .det{color:#a6a6bf;font-size:12px}
+  .t-feel{background:rgba(249,168,212,.12);border-color:rgba(249,168,212,.38)}.t-feel .lab{color:#f9a8d4}
+  .t-hum{background:rgba(94,234,212,.12);border-color:rgba(94,234,212,.38)}.t-hum .lab{color:#5eead4}
+  .t-press{background:rgba(253,164,175,.12);border-color:rgba(253,164,175,.38)}.t-press .lab{color:#fda4af}
+  .t-wind,.t-cloud{background:rgba(196,181,253,.12);border-color:rgba(196,181,253,.38)}
+  .t-rain{background:rgba(147,197,253,.12);border-color:rgba(147,197,253,.38)}.t-rain .lab{color:#93c5fd}
+  .t-uv,.t-sunarc,.t-sundist{background:rgba(252,211,77,.12);border-color:rgba(252,211,77,.38)}.t-uv .lab{color:#fcd34d}
+  .t-air,.t-elev{background:rgba(134,239,172,.12);border-color:rgba(134,239,172,.38)}.t-air .lab{color:#86efac}
+  .tile.chart-selected{outline:3px solid #fcd34d;outline-offset:1px}
+  .chart-card{background:#1b1b31;border:1px solid #34345a;border-radius:20px;padding:16px;margin:14px 0}
+  .chart-card h2{margin:0 0 4px;font-size:20px}
+  .chart-sub{color:#a6a6bf;font-size:13px;margin-bottom:8px}
+  .chart-card svg{width:100%;height:auto;display:block}
+  .day{background:#1b1b31;border:1px solid #34345a;border-radius:16px}
 </style>
 </head>
 <body>
@@ -312,6 +344,11 @@
   <h2 data-i18n="detailsTitle">Szczegóły</h2>
   <div class="grid" id="tiles"></div>
   <div id="tilesHint" class="tiles-hint" data-i18n="tilesHint">Przytrzymaj kafelek i przeciągnij, aby zamienić kolejność</div>
+    <section class="chart-card" id="tileChartCard">
+    <h2 id="tileChartTitle">Najbliższe 24 godziny</h2>
+    <div class="chart-sub" id="tileChartSub"></div>
+    <div id="tileChart"></div>
+  </section>
   <div id="dataUpdated" class="data-updated hidden"></div>
 
   <div class="range-tabs" id="rangeTabs" role="tablist"></div>
@@ -327,16 +364,16 @@
 <section class="download-card" id="downloadSection">
   <h2 data-i18n="downloadTitle">📱 Aplikacja na Androida</h2>
   <p data-i18n="downloadText">Na iPhonie używaj tej strony jako aplikacji webowej. Na Androida możesz pobrać aplikację Pogoda jako plik APK.</p>
-  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/2286010706133051/dj3o3l1i75mptfcatc2s7gd7/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
+  <a class="download-btn" id="btnDownloadAndroid" href="https://muse.ai/files/707885629064323/2098766220804366/zz1c6mjiatub0bn0h9ro0cxz/Pogoda.apk" data-i18n="downloadAndroidBtn">📱 Pobierz aplikację na Androida</a>
   <div class="download-panel hidden" id="downloadPanel">
     <b data-i18n="downloadPanelTitle">Pobierz aplikację w 2 krokach:</b>
     <div data-i18n="downloadPanelSteps">1. Kliknij „Kopiuj link”. 2. Otwórz nową kartę przeglądarki, wklej link w pasek adresu i zatwierdź — pobieranie wystartuje od razu.</div>
     <div class="copy-row">
-      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/2286010706133051/dj3o3l1i75mptfcatc2s7gd7/Pogoda.apk" aria-label="Link do pobrania aplikacji">
+      <input id="downloadUrl" type="text" readonly value="https://muse.ai/files/707885629064323/2098766220804366/zz1c6mjiatub0bn0h9ro0cxz/Pogoda.apk" aria-label="Link do pobrania aplikacji">
       <button type="button" id="btnCopyDownload" data-i18n="copyDownloadBtn">📋 Kopiuj link</button>
     </div>
     <div class="copy-status" id="copyDownloadStatus"></div>
-    <a class="direct-link" href="https://muse.ai/files/707885629064323/2286010706133051/dj3o3l1i75mptfcatc2s7gd7/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
+    <a class="direct-link" href="https://muse.ai/files/707885629064323/2098766220804366/zz1c6mjiatub0bn0h9ro0cxz/Pogoda.apk" target="_blank" rel="noopener" data-i18n="downloadDirectLink">Otwórz link w nowej karcie</a>
   </div>
 </section>
 
@@ -344,7 +381,7 @@
   <span data-i18n="copyright">© 2026 Jacek Świerczek. Wszystkie prawa zastrzeżone. Właściciel aplikacji: Jacek Świerczek.</span><br>
   <span id="versionLine">Wersja aplikacji: 1.19</span><br>
   <span data-i18n="dataAttribution">Dane pogodowe: Open-Meteo (open-meteo.com)</span>
-  <div class="footer-links"><a href="https://muse.ai/s/pogoda-strona-aplikacji-txb7cbxu1xxxdoxh/1fJo9TMKGDDzi5jQoWyQtUxWfXlARa_Wc1ZRahQcq0c" target="_blank" rel="noopener" data-i18n="appPageLink">🌐 Nasza strona www</a></div>
+  <div class="footer-links"><a href="https://mrjackpl.github.io/PogodaWeb/" target="_blank" rel="noopener" data-i18n="appPageLink">🌐 Nasza strona www</a></div>
 </footer>
 
 <script>
@@ -3027,10 +3064,10 @@ function loadWeather(lat,lon,name){
   statusLoading("loadingWeather");
   var url = "https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon
     + "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
-    + "&hourly=temperature_2m,precipitation_probability,weather_code,visibility"
+    + "&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,precipitation,precipitation_probability,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_gusts_10m,wind_direction_10m,uv_index,visibility"
     + "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max,precipitation_sum,snowfall_sum"
     + "&timezone=auto&forecast_days=16";
-  var airUrl = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+lat+"&longitude="+lon+"&current=european_aqi,pm2_5,pm10&timezone=auto";
+  var airUrl = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+lat+"&longitude="+lon+"&current=european_aqi,pm2_5,pm10&hourly=european_aqi,pm2_5,pm10&timezone=auto";
   Promise.all([
     fetch(url).then(function(r){ if(!r.ok) throw new Error("http"); return r.json(); }),
     fetch(airUrl).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
@@ -3138,6 +3175,7 @@ function render(w, air, name, lat, lon, at){
   setWeatherEffect(pickEffect(c.weather_code, isDay), c.weather_code);
 
   $("content").classList.remove("hidden");
+  if(typeof renderTileChart==="function") renderTileChart();
 }
 
 function searchTown(){
@@ -3355,6 +3393,97 @@ if(activeTab>0 && townTabs[activeTab]){
 } else {
   statusT("gpsPrompt","info");
 }
+
+/* 1.19 wykresy kafelek */
+var selectedChartTile = null;
+var CHART_DEFS = {
+  feels:{key:"apparent_temperature",unit:"°C",color:"#f9a8d4",labelKey:"feelsLike"},
+  humidity:{key:"relative_humidity_2m",unit:"%",color:"#5eead4",labelKey:"humidity"},
+  pressure:{key:"pressure_msl",unit:"hPa",color:"#fda4af",labelKey:"pressure"},
+  wind:{key:"wind_speed_10m",unit:"km/h",color:"#c4b5fd",labelKey:"wind",key2:"wind_gusts_10m"},
+  precip:{key:"precipitation",unit:"mm",color:"#93c5fd",labelKey:"precip",bars:true},
+  cloud:{key:"cloud_cover",unit:"%",color:"#c4b5fd",labelKey:"cloudCover"},
+  visibility:{key:"visibility",unit:"km",color:"#93c5fd",labelKey:"visibility",scale:0.001},
+  uv:{key:"uv_index",unit:"",color:"#fcd34d",labelKey:"uvTitle"},
+  air:{airKey:"european_aqi",unit:"AQI",color:"#86efac",labelKey:"airQuality"},
+  sun:{key:"wind_direction_10m",unit:"°",color:"#fcd34d",labelKey:"wind"},
+  cloudbase:{key:"cloud_cover",unit:"%",color:"#c4b5fd",labelKey:"cloudBaseTitle"},
+  elevation:{key:"temperature_2m",unit:"°C",color:"#86efac",labelKey:"elevationTitle"},
+  location:{key:"temperature_2m",unit:"°C",color:"#5eead4",labelKey:"locSourceTitle"},
+  sunarc:{key:"uv_index",unit:"",color:"#fcd34d",labelKey:"uvTitle"},
+  sundist:{key:"temperature_2m",unit:"°C",color:"#fcd34d",labelKey:"temperature"},
+  moon:{key:"cloud_cover",unit:"%",color:"#c4b5fd",labelKey:"moonTitle"}
+};
+function chartTexts(){
+  if(currentLang==="en") return {next24:"Next 24 hours",sub:"Bars — precipitation (mm), line — temperature (°C)",tap:"Tap a tile to see its chart; tap again to return.",noData:"No chart data"};
+  if(currentLang==="uk") return {next24:"Найближчі 24 години",sub:"Стовпчики — опади (мм), лінія — температура (°C)",tap:"Торкніться плитки, щоб побачити її графік; ще раз — повернення.",noData:"Немає даних для графіка"};
+  return {next24:"Najbliższe 24 godziny",sub:"Słupki — opady (mm), linia — temperatura (°C)",tap:"Dotknij kafelka, aby zobaczyć jego wykres; dotknij ponownie, aby wrócić.",noData:"Brak danych do wykresu"};
+}
+function chartSeries(){
+  if(!lastWeatherData) return null;
+  var w=lastWeatherData.w||{}, h=w.hourly||{}, times=h.time||[];
+  var start=0, nowMs=Date.now();
+  for(var i=0;i<times.length;i++){ if(new Date(times[i]).getTime()>=nowMs-3600000){start=i;break;} }
+  return {w:w,h:h,times:times.slice(start,start+24),start:start,air:(lastWeatherData.air&&lastWeatherData.air.hourly)||{}};
+}
+function svgChart(times,vals,unit,color,bars,vals2){
+  var W=640,H=240,L=44,R=12,T=14,B=30,iw=W-L-R,ih=H-T-B;
+  var clean=vals.filter(function(v){return v!==null&&v!==undefined&&!isNaN(v);});
+  if(vals2) clean=clean.concat(vals2.filter(function(v){return v!==null&&v!==undefined&&!isNaN(v);}));
+  if(!clean.length) return "";
+  var mn=Math.min.apply(null,clean),mx=Math.max.apply(null,clean);
+  if(bars) mn=Math.min(0,mn);
+  if(mx===mn){mx+=1;mn-=1;}
+  var pad=(mx-mn)*0.12; mx+=pad; if(!bars) mn-=pad;
+  function X(i){return L+iw*(vals.length<2?0:i/(vals.length-1));}
+  function Y(v){return T+ih*(1-(v-mn)/(mx-mn));}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="chart">';
+  [0,.5,1].forEach(function(f){var y=T+ih*f,v=mx-(mx-mn)*f;s+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#34345a"/><text x="2" y="'+(y+4)+'" fill="#a6a6bf" font-size="12">'+fmt(v,Math.abs(v)<10?1:0)+'</text>';});
+  if(bars){var bw=Math.max(4,iw/vals.length*0.55);vals.forEach(function(v,i){if(v==null)return;var y=Y(Math.max(v,0));s+='<rect x="'+(X(i)-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+(T+ih-y)+'" rx="3" fill="#60a5fa"/>';});}
+  function line(arr,col,dash){var pts=[];arr.forEach(function(v,i){if(v!==null&&v!==undefined&&!isNaN(v))pts.push(X(i).toFixed(1)+","+Y(v).toFixed(1));});return pts.length?'<polyline fill="none" stroke="'+col+'" stroke-width="3" stroke-linejoin="round" '+(dash?'stroke-dasharray="6 5"':'')+' points="'+pts.join(" ")+'"/>':"";}
+  if(!bars||vals2) s+=line(vals,color,false);
+  if(vals2) s+=line(vals2,"#f9a8d4",true);
+  times.forEach(function(tm,i){if(i%4===0||i===times.length-1)s+='<text x="'+X(i)+'" y="'+(H-6)+'" fill="#a6a6bf" font-size="12" text-anchor="middle">'+timeHM(tm)+'</text>';});
+  s+='</svg>';
+  return s;
+}
+function renderTileChart(){
+  var card=$("tileChartCard"); if(!card||!lastWeatherData) return;
+  var cs=chartSeries(); if(!cs) return;
+  var tx=chartTexts(), title=$("tileChartTitle"), sub=$("tileChartSub"), box=$("tileChart");
+  document.querySelectorAll(".tile").forEach(function(el){el.classList.toggle("chart-selected",el.getAttribute("data-tile-id")===selectedChartTile);});
+  if(!selectedChartTile||!CHART_DEFS[selectedChartTile]){
+    title.textContent=tx.next24; sub.textContent=tx.sub+" · "+tx.tap;
+    var temps=(cs.h.temperature_2m||[]).slice(cs.start,cs.start+24);
+    var prec=(cs.h.precipitation||[]).slice(cs.start,cs.start+24);
+    box.innerHTML=svgChart(cs.times,prec,"mm","#fbbf24",true,temps)||tx.noData;
+    return;
+  }
+  var d=CHART_DEFS[selectedChartTile];
+  var raw=d.airKey?(cs.air[d.airKey]||[]):(cs.h[d.key]||[]);
+  var vals=raw.slice(cs.start,cs.start+24).map(function(v){return v==null?null:v*(d.scale||1);});
+  var vals2=d.key2?(cs.h[d.key2]||[]).slice(cs.start,cs.start+24):null;
+  var lab=t(d.labelKey); if(!lab||lab===d.labelKey) lab=selectedChartTile;
+  title.textContent=lab+" — 24 h";
+  var cur=vals.filter(function(v){return v!==null;})[0];
+  sub.textContent=(cur!==undefined?fmt(cur,1)+" "+d.unit+" · ":"")+tx.tap;
+  box.innerHTML=svgChart(cs.times,vals,d.unit,d.color,!!d.bars,vals2)||tx.noData;
+}
+(function(){
+  var grid=$("tiles"); if(!grid) return;
+  var down=null;
+  grid.addEventListener("pointerdown",function(e){down={x:e.clientX,y:e.clientY,t:Date.now()};});
+  grid.addEventListener("pointerup",function(e){
+    if(!down) return;
+    var dt=Date.now()-down.t, dx=Math.abs(e.clientX-down.x), dy=Math.abs(e.clientY-down.y); down=null;
+    if(dt>=350||dx>10||dy>10) return;
+    var el=tileElFromTarget(e.target); if(!el) return;
+    var id=el.getAttribute("data-tile-id");
+    selectedChartTile=(selectedChartTile===id)?null:id;
+    renderTileChart();
+    var card=$("tileChartCard"); if(card&&selectedChartTile) card.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+})();
 </script>
 </body>
 </html>
